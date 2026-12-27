@@ -24,6 +24,21 @@ To add a project, copy an existing project Markdown file, change its title and d
 
 The initial content and images come from Minh's résumé and November 2026 engineering portfolio. The source PDFs are not published, and the site omits his phone number. The portfolio's precise transfer-tray percentages take precedence over the rounded résumé figures. CrabBot's travel distance is explicitly a prediction.
 
+## Writing LaTeX equations
+
+In a Markdown page or project, put `$$` around inline math. For a centered equation, put each `$$` on its own line and leave a blank line before and after the block.
+
+```markdown
+The wing supported a load of $$F_{\mathrm{test}} = 355\,\mathrm{lbf}$$.
+
+$$
+\frac{F_{\mathrm{test}}}{F_{\mathrm{required}}}
+= \frac{355}{95.5} \approx 3.72
+$$
+```
+
+Kramdown converts the delimiters for MathJax. No extra scripts or page settings are needed. See [the wing project](_projects/lightweight-wing.md) for both forms. Use backticks to show the source literally. If a formula contains Liquid syntax such as `{{`, wrap it in `{% raw %}` and `{% endraw %}`.
+
 ## One-time hosting setup
 
 Windsor can help with these steps after Minh creates a Cloudflare account. This is a static website; no database, server, Workers Functions, or paid hosting plan is needed within the services' free allowances.

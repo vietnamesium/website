@@ -29,6 +29,15 @@ end
 abort 'FAIL  development files published' if files.any? { |path| path.relative_path_from(root).to_s.match?(/\A(?:ci|test|node_modules|vendor)\//) }
 puts "  ok  identity and local links (#{files.count} files)"
 
+wing = root.glob('projects/lightweight-wing{.html,/index.html}').first
+abort 'FAIL  wing project missing' unless wing
+project = Nokogiri::HTML(wing.read)
+abort 'FAIL  MathJax loader missing' unless project.at_css('script#MathJax-script[src]')
+text = project.at_css('body').text
+abort 'FAIL  inline LaTeX missing' unless text.match?(/\\\(\s*F_.*?\\\)/m)
+abort 'FAIL  display LaTeX missing' unless text.match?(/\\\[\s*\\frac.*?\\\]/m)
+puts '  ok  inline and display LaTeX'
+
 cv = YAML.load_file('_data/cv.yml').fetch('cv')
 cv_text = Nokogiri::HTML(root.join('cv/index.html').read).text.gsub(/\s+/, ' ')
 cv.fetch('sections').each_value do |entries|

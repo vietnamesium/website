@@ -47,8 +47,9 @@ module Portfolio
       </style>
       <noscript><style>
         .navbar-toggler-main { display:none; }
-        #navbarNav { display:block; }
-        #navbar .navbar-menu-list { flex-direction:row; flex-wrap:wrap; }
+        /* Match the layer of the theme’s !important .collapse rule. */
+        @layer components { #navbarNav { display:flex !important; } }
+        #navbar .navbar-menu-list { flex-direction:row; flex-wrap:wrap; column-gap:1rem; }
         #navbar.fixed-top { position:static; }
         body.fixed-top-nav { padding-top:0; }
       </style></noscript>

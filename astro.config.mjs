@@ -6,7 +6,7 @@ import math from "remark-math";
 import katex from "rehype-katex";
 
 export default defineConfig({
-  site: "https://minhthanh.pages.dev",
+  site: "https://minhthanhnguyen.com",
   output: "static",
   trailingSlash: "always",
   build: { inlineStylesheets: "always" },

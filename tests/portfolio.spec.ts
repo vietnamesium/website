@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import cv from "../src/data/cv.json" with { type: "json" };
-const site = "https://minhthanh.pages.dev";
+const site = "https://minhthanhnguyen.com";
 
 test("The homepage is readable without images or executable scripts", async ({ page }) => {
   const requests: string[] = [];
@@ -59,7 +59,11 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
 
   test("Public routes, assets, CV and private contact details", async ({ page, request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
-    const routes = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    const routes = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => {
+      const url = new URL(m[1]);
+      expect(url.origin).toBe(site);
+      return url.pathname;
+    });
     expect(routes).toEqual(
       expect.arrayContaining([
         "/",

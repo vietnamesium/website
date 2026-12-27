@@ -1,6 +1,6 @@
 # Minh Thanh Nguyen
 
-[Portfolio](https://minhthanh.pages.dev) | [Backup](https://vietnamesium.pages.dev) | [Development](docs/DEVELOPMENT.md) | [Operations](docs/OPERATIONS.md)
+[Portfolio](https://minhthanhnguyen.com) | [Backup 1](https://minhthanh.pages.dev) | [Backup 2](https://vietnamesium.pages.dev) | [Backup 3](https://vietnamesium.github.io) | [Development](docs/DEVELOPMENT.md) | [Operations](docs/OPERATIONS.md)
 
 Use Node.js 24 and pnpm 11.25.0.
 

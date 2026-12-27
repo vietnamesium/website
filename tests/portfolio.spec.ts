@@ -235,6 +235,12 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
       expect(data.width, path).toBeLessThanOrEqual(360);
       expect(data.icons, path).toEqual(icons);
       if (path === "/") {
+        const portrait = (await page.locator(".portrait").boundingBox())!;
+        const bio = page.locator(".bio");
+        await expect(bio).toHaveCSS("text-align", "left");
+        const textLeft = (await bio.boundingBox())!.x;
+        expect(textLeft).toBeGreaterThan(portrait.x + portrait.width);
+        expect(textLeft).toBe((await page.locator(".identity").boundingBox())!.x);
         for (const src of icons) {
           await page.evaluate(async (src) => {
             const icon = new Image();

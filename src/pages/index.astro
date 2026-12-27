@@ -19,32 +19,34 @@ const person = JSON.stringify({
     <Image
       src={portrait}
       alt={name}
-      widths={[144, 216, 432, 648]}
-      sizes="(max-width: 960px) 22.5vw, 216px"
-      width={216}
+      widths={[108, 180, 288, 432, 576, 864]}
+      sizes="(max-width: 660px) 27vw, (max-width: 960px) 30vw, 288px"
+      width={288}
       loading="eager"
       decoding="async"
       class="portrait"
     />
-    <div class="identity">
-      <h1 id="name" class="font-light">
-        {name}
-      </h1>
-      <p class="text-muted">Princeton University</p>
-    </div>
-    <div class="bio prose">
-      <p>
-        Hi! I am a senior at Princeton University studying Mechanical Engineering and minoring in
-        Materials Science &amp; Engineering. I am interested in how heat moves through materials and
-        devices, and how small-scale structure can be used to control it. I also love designing and
-        building mechanical systems.
-      </p>
-      <p>Outside of academics, you can find me drawing, oil painting, or playing basketball.</p>
-      <p>
-        I invite you to explore my research, projects, and art, and to reach out if anything catches
-        your interest.
-      </p>
-      <p class="contact hidden print:block">Email me at {contact}.</p>
+    <div>
+      <header class="identity">
+        <h1 id="name" class="font-light">
+          {name}
+        </h1>
+        <p class="text-muted">Princeton University</p>
+      </header>
+      <div class="bio prose">
+        <p>
+          Hi! I am a senior at Princeton University studying Mechanical Engineering and minoring in
+          Materials Science &amp; Engineering. I am interested in how heat moves through materials
+          and devices, and how small-scale structure can be used to control it. I also love
+          designing and building mechanical systems.
+        </p>
+        <p>Outside of academics, you can find me drawing, oil painting, or playing basketball.</p>
+        <p>
+          I invite you to explore my research, projects, and art, and to reach out if anything
+          catches your interest.
+        </p>
+        <p class="contact hidden print:block">Email me at {contact}.</p>
+      </div>
     </div>
   </section>
 </Page>

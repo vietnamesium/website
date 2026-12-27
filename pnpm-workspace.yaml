@@ -1,3 +1,5 @@
 allowBuilds:
   sharp: true
   esbuild: true
+  # Pages uploads use the HTTP API and never start a local Workers runtime.
+  workerd: false

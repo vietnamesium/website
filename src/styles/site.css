@@ -4,13 +4,15 @@
 @source "../layouts";
 
 @theme {
-  --color-rule: #dfe4e9;
-  --color-muted: #596471;
-  --color-link: #225f87;
+  --color-page: #bedbee;
+  --color-rule: #97b7cc;
+  --color-muted: #455968;
+  --color-link: #184f73;
 }
 
 @layer base {
   body {
+    background-color: var(--color-page);
     color: #202830;
     font:
       400 1.025rem/1.58 system-ui,
@@ -86,7 +88,7 @@ main > h1 {
 .back-link {
   color: var(--color-link);
   text-decoration: underline;
-  text-decoration-color: #a2bccf;
+  text-decoration-color: #5a788a;
 }
 .prose a:hover,
 .back-link:hover {
@@ -103,7 +105,7 @@ footer a:hover {
   position: fixed;
   top: 0.5rem;
   left: 0.5rem;
-  background: white;
+  background: var(--color-page);
   padding: 0.4rem;
   transform: translateY(-200%);
 }
@@ -147,7 +149,7 @@ footer a:hover {
   margin: 0;
   padding: 1.3rem 1.75rem;
   color: inherit;
-  background: white;
+  background: var(--color-page);
   overflow: auto;
 }
 #sidebar::backdrop {
@@ -205,7 +207,6 @@ footer a:hover {
 }
 .gallery img {
   aspect-ratio: 3/2;
-  background: #f6f7f8;
 }
 .gallery p {
   font-size: 0.97rem;
@@ -324,6 +325,7 @@ math[display="block"] {
   }
   body {
     font-size: 10pt;
+    background-color: white;
     color: black;
   }
 }

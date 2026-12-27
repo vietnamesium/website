@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import Page from "../layouts/Page.astro";
 import { name, contact, profiles } from "../data/site";
 import portrait from "../../assets/img/minh.jpg";
-import robot from "../../assets/img/hexapod.jpg";
+import crabBot from "../../assets/img/crabbot-v8.jpg";
 const person = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Person",
@@ -66,17 +66,17 @@ const person = JSON.stringify({
       </a>
     </div>
     <figure>
-      <a href="/projects/hexapod/">
+      <a href="/projects/crabbot/">
         <Image
-          src={robot}
+          src={crabBot}
           widths={[320, 480, 640, 900]}
           width={320}
           sizes="(max-width: 660px) 90vw, 320px"
-          alt="My six-legged robot with articulated legs"
+          alt="CrabBot v8 with blue leg linkages and a small orange crab on the front"
           loading="lazy"
         />
       </a>
-      <figcaption>The hexapod has 18 degrees of freedom.</figcaption>
+      <figcaption>One motor drives all of CrabBot’s legs.</figcaption>
     </figure>
   </section>
 </Page>

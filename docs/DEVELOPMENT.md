@@ -14,7 +14,7 @@ Use Node.js 24 and the pnpm version in `package.json`. Install pnpm directly. Do
 | Metadata and page shell | `src/layouts/Page.astro` |
 | Tailwind and shared styles | `src/styles/site.css` |
 | Original images | `assets/img/` |
-| Browser and home screen icons | `assets/img/cube-64.png` and `assets/img/cube-180.png` use transparent backgrounds. |
+| Browser and home screen icons | Keep the same transparent cube in `assets/public/favicon.ico` (16, 32, 48 and 64 px), `favicon.png` (64 px) and `apple-touch-icon.png` (180 px). Keep these at the site root for browsers that request icons directly. |
 | Public research PDFs | `assets/public/research/` |
 | CV heading and public résumé | `src/pages/cv.astro` links to `assets/public/cv/resume_minhthanhnguyen.pdf`. Remove the phone number and mask the email in the LaTeX source before compiling. |
 | Coursework titles, course information and abstracts | `src/data/coursework.ts` |

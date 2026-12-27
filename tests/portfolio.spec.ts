@@ -193,6 +193,7 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
     );
     const targets = new Set<string>();
     const anchors = new Set<string>();
+    const icons = ["/favicon.ico", "/favicon.png", "/apple-touch-icon.png"];
     for (const path of routes) {
       const response = await page.goto(path);
       expect(response?.status(), path).toBe(200);
@@ -222,12 +223,26 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
       }
       const data = await page.evaluate(() => ({
         width: document.documentElement.scrollWidth,
+        icons: Array.from(
+          document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]'),
+          (link) => link.getAttribute("href"),
+        ),
         ids: Array.from(document.querySelectorAll("[id]"), (n) => n.id),
         local: Array.from(document.links)
           .filter((a) => a.origin === location.origin)
           .map((a) => a.pathname + a.hash),
       }));
       expect(data.width, path).toBeLessThanOrEqual(360);
+      expect(data.icons, path).toEqual(icons);
+      if (path === "/") {
+        for (const src of icons) {
+          await page.evaluate(async (src) => {
+            const icon = new Image();
+            icon.src = src;
+            await icon.decode();
+          }, src);
+        }
+      }
       data.ids.forEach((id) => targets.add(path + "#" + id));
       data.local.forEach((link) => anchors.add(link));
       for (const image of await page.locator("main img").all()) {

@@ -2,8 +2,6 @@
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 import { name, projects } from "../data/site";
-import favicon from "../../assets/img/cube-64.png";
-import touchIcon from "../../assets/img/cube-180.png";
 import portrait from "../../assets/img/minh.jpg";
 import { getImage } from "astro:assets";
 import "@fontsource-variable/quicksand/index.css";
@@ -33,6 +31,9 @@ const links = (await projects()).map(({ title, href }) => ({ title, href }));
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FAFEFF" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preload" href={quicksand} as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
     <meta name="author" content={name} />
@@ -44,8 +45,6 @@ const links = (await projects()).map(({ title, href }) => ({ title, href }));
     <meta property="og:image" content={new URL(socialImage.src, Astro.site)} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/png" sizes="64x64" href={favicon.src} />
-    <link rel="apple-touch-icon" sizes="180x180" href={touchIcon.src} />
   </head>
   <body class="flex min-h-screen flex-col">
     <Navigation path={path} projects={links} />

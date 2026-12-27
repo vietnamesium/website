@@ -4,16 +4,16 @@ middle_name: Thanh
 last_name: Nguyen
 contact_note: Email me at minhthanh [at] princeton [dot] edu.
 description: Minh Thanh Nguyen — mechanical engineering, materials science, and thermal engineering at Princeton University.
-footer_text: Built with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
+footer_text: ""
 keywords: Minh Thanh Nguyen, Princeton, mechanical engineering, thermal engineering, robotics
 lang: en
 icon: ⚙️
 apple_touch_icon: null
-url: "https://vietnamesium.pages.dev"
+url: "https://minhthanh.pages.dev"
 baseurl: ""
 last_updated: false
 impressum_path: null
-back_to_top: true
+back_to_top: false
 repo_theme_light: default
 repo_theme_dark: dark
 protect_email: true
@@ -51,14 +51,28 @@ al_folio:
     auto_apply_safe_fixes: false
 navbar_fixed: true
 footer_fixed: false
-search_enabled: true
-socials_in_search: true
-posts_in_search: true
-bib_search: true
+search_enabled: false
+socials_in_search: false
+posts_in_search: false
+bib_search: false
 max_width: 930px
 serve_og_meta: true
 serve_schema_org: true
 og_image: /assets/img/minh.jpg
+image_sizes:
+  crabbot-prototype.jpg: [626, 482]
+  crabbot.jpg: [908, 482]
+  hexapod-cad.jpg: [484, 257]
+  hexapod-gait.jpg: [543, 304]
+  hexapod.jpg: [1143, 857]
+  minh.jpg: [735, 1109]
+  transfer-tray-analysis.jpg: [530, 292]
+  transfer-tray.jpg: [596, 349]
+  waste-sorter.jpg: [317, 287]
+  weight-rack.jpg: [361, 287]
+  wing-analysis.jpg: [484, 150]
+  wing-load.jpg: [484, 288]
+  wing.jpg: [761, 236]
 analytics:
   google: null
   cronitor: null
@@ -228,10 +242,10 @@ scholar:
   group_by: year
   group_order: descending
 enable_publication_badges:
-  altmetric: true
-  dimensions: true
-  google_scholar: true
-  inspirehep: true
+  altmetric: false
+  dimensions: false
+  google_scholar: false
+  inspirehep: false
 filtered_bibtex_keywords:
   - abbr
   - abstract
@@ -287,14 +301,14 @@ lazy_loading_images: true
 enable_google_verification: false
 enable_bing_verification: false
 enable_cookie_consent: false
-enable_masonry: true
+enable_masonry: false
 enable_math: true
 enable_tooltips: false
-enable_darkmode: true
+enable_darkmode: false
 enable_navbar_social: false
 enable_project_categories: false
-enable_medium_zoom: true
-enable_progressbar: true
+enable_medium_zoom: false
+enable_progressbar: false
 enable_video_embedding: false
 third_party_libraries:
   download: false

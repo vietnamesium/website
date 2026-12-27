@@ -50,3 +50,19 @@ cv.fetch('sections').each_value do |entries|
   end
 end
 puts '  ok  CV entries rendered'
+
+files.each do |path|
+  next unless %w[.html .json .xml .txt].include?(path.extname)
+  raw = path.read
+  abort "FAIL  exposed email in #{path.basename}" if raw.match?(/mailto:|[\w.+-]+@princeton\.edu/i)
+  next unless path.extname == '.html'
+  page = Nokogiri::HTML5(raw)
+  abort "FAIL  missing image sizing in #{path}" unless page.css('img').all? do |image|
+    image['loading'] == 'lazy' && %w[width height].all? { |attr| image[attr].to_i.positive? }
+  end
+  equations = (page.at_css('article') || page.at_css('body')).text.match?(/\\[\[(]/)
+  abort "FAIL  unexpected math configuration in #{path}" unless equations == !!page.at_css('#MathJax-script')
+  scripts = page.css('script').reject { |script| script['type'] == 'application/ld+json' }
+  abort "FAIL  script budget exceeded in #{path}" if scripts.size > (equations ? 3 : 1)
+end
+puts '  ok  contact privacy, images and script budgets'

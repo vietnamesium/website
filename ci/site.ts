@@ -1,12 +1,26 @@
 import { and, command, eq, expr, format, gh, job, secret, workflow } from "@dedalus-labs/hollywood";
 
+const publish = (project: string) => ({
+  uses: "cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0",
+  with: {
+    apiToken: secret("CLOUDFLARE_API_TOKEN"),
+    accountId: expr("vars.CLOUDFLARE_ACCOUNT_ID"),
+    wranglerVersion: "4.171.0",
+    command: format("pages deploy _site --project-name={0} --branch=main", project),
+  },
+});
+
 export const site = workflow(
   {
     name: "Build and deploy site",
     on: {
       push: { branches: ["main"] },
       pull_request: { branches: ["main"] },
-      workflow_dispatch: {},
+      workflow_dispatch: {
+        inputs: {
+          refresh_backup: { type: "boolean", default: false, description: "Also publish this build to vietnamesium.pages.dev" },
+        },
+      },
     },
     permissions: { contents: "read" },
     concurrency: { group: gh.github.ref, "cancel-in-progress": true },
@@ -48,13 +62,12 @@ export const site = workflow(
           },
           {
             name: "Deploy to Cloudflare Pages",
-            uses: "cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0",
-            with: {
-              apiToken: secret("CLOUDFLARE_API_TOKEN"),
-              accountId: expr("vars.CLOUDFLARE_ACCOUNT_ID"),
-              wranglerVersion: "4.171.0",
-              command: format("pages deploy _site --project-name={0} --branch=main", expr("vars.CLOUDFLARE_PROJECT_NAME")),
-            },
+            ...publish(expr("vars.CLOUDFLARE_PROJECT_NAME")),
+          },
+          {
+            name: "Refresh the Cloudflare backup",
+            if: and(eq(gh.github.eventName, "workflow_dispatch"), expr("inputs.refresh_backup")),
+            ...publish("vietnamesium"),
           },
         ],
       }),

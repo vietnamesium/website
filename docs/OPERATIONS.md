@@ -86,14 +86,14 @@ To rotate the token, create a replacement with the same limited permissions, rep
 
 ## Refresh the backup or roll back
 
-The backup keeps its last successful release until you refresh it. To promote a tested build to both hosts, download the site artifact from the successful production run and publish that same directory to the backup. Use a fresh directory and sign in to the Family account when prompted.
+Pushes to `main` update production. The backup keeps its last successful release. To publish one tested build to both projects, run the workflow on `main` with the backup option enabled.
 
 ```sh
-run_id=$(gh run list --workflow site.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-out=$(mktemp -d)
-gh run download "$run_id" --name site --dir "$out"
-test -f "$out/index.html" && npx wrangler@4.171.0 pages deploy "$out" --project-name=vietnamesium --branch=main
+gh workflow run site.yml --ref main -f refresh_backup=true
+gh run list --workflow site.yml --event workflow_dispatch --limit 1
 ```
+
+Confirm that both deployment steps succeeded and check the [backup](https://vietnamesium.pages.dev). The backup uses production URLs for search engines and relative links for navigation.
 
 For a failed build, run `gh run view --log-failed`. For a skipped deploy, check the branch and enable flag. For authorization errors, check the project, account and token scope.
 
@@ -103,6 +103,8 @@ For an urgent rollback, select a previously successful production deployment in 
 
 During an outage, share the backup link. To move production, update the GitHub project variable, change `url`, push to main and verify the new site before changing any redirects. Keep the old host active until cached links have expired.
 
-The forwarding repository is [vietnamesium/vietnamesium.github.io](https://github.com/vietnamesium/vietnamesium.github.io). Change the destination in both `index.html` and `404.html` when switching hosts. Check the root and a deep link. Never point the destination back to the forwarding address.
+The forwarding repository is [vietnamesium/vietnamesium.github.io](https://github.com/vietnamesium/vietnamesium.github.io). GitHub Pages builds the root of its `main` branch with Jekyll. Set `destination_url` in that repository’s `_config.yml` when switching hosts. Keep the HTTPS origin free of paths and trailing slashes. Never point it back to the forwarding address.
 
-To serve the actual site from GitHub Pages, build with the GitHub URL and an empty base path. Publish the contents of `_site/` with a `.nojekyll` file to the root of the forwarding repository, replacing the redirect pages. Keep the previous commit for rollback. Never upload the source checkout as the built site.
+For each new route, copy `research/index.html` to the matching directory and update its permalink. The shared layout preserves the path, query and fragment in browsers with JavaScript. Each listed route also has a plain HTML redirect. The custom 404 page forwards unlisted paths with JavaScript. Check the root and a deep link after deployment.
+
+To serve the actual site from GitHub Pages, build with the GitHub URL and an empty base path. Publish the contents of `_site/` with a `.nojekyll` file to the root of the forwarding repository, replacing the Jekyll configuration, layouts and redirect pages. Keep the previous commit for rollback. Never upload the source checkout as the built site.

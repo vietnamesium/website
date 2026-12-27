@@ -1,0 +1,26 @@
+{
+  "scripts": {
+    "ci:generate": "hollywood generate",
+    "ci:check": "hollywood check --generated",
+    "typecheck": "tsc --noEmit",
+    "lint:prettier": "prettier _config.yml _data _pages _projects ci/*.ts README.md package.json tsconfig.json --check",
+    "lint:style-contract": "node test/style_contract.js",
+    "build": "bundle exec jekyll build",
+    "test": "bundle exec ruby ci/check-site.rb"
+  },
+  "devDependencies": {
+    "@dedalus-labs/hollywood": "0.0.6",
+    "@playwright/test": "^1.56.1",
+    "@shopify/prettier-plugin-liquid": "^1.11.1",
+    "@types/node": "26.6.11",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.9.9",
+    "typescript": "7.0.2"
+  },
+  "name": "minh-website",
+  "private": true,
+  "overrides": {
+    "zod": "4.6.6"
+  }
+}

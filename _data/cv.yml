@@ -1,0 +1,64 @@
+cv:
+  name: Minh Thanh Nguyen
+  label: Mechanical Engineering · Princeton University
+  location: Princeton, NJ
+  summary: Mechanical engineering student working on thermal engineering, materials, and mechanical design.
+  social_networks:
+    - network: GitHub
+      username: vietnamesium
+    - network: LinkedIn
+      username: minhthanhxnguyen
+  sections:
+    Education:
+      - institution: Princeton University
+        area: Mechanical Engineering; minor in Materials Science & Engineering
+        studyType: B.S.E.
+        start_date: 2023-09
+        end_date: 2027-05
+        highlights:
+          - "Expected graduation: May 2027."
+          - Coursework includes phase transformations, nanoscale energy transport, solid-state electronic devices, micro-nanofabrication,
+            mechanical design, modern control systems, and energy conversion.
+    Research:
+      - label: Sood Lab, Princeton University · Senior thesis researcher
+        details: "2026-09 to 2027-05. In progress: active thermal stabilization for a liquid crystal thermal switch. Advisor: Professor
+          Aditya Sood."
+      - label: Complex Fluids Group, Princeton University · Independent research
+        details: "2026-01 to 2026-05. Graetz-based thermal-resistance modeling in microchannels. Derived the governing model and implemented
+          a Crank–Nicolson solver. Advisors: Professor Howard Stone and Nan Hu."
+      - label: Complex Fluids Group, Princeton University · OURSIP summer research intern
+        details: "2024-06 to 2024-08. Pervaporation-driven crystal nucleation in microfluidics, PDMS fabrication, and fluorescence microscopy
+          analysis. Advisors: Professor Howard Stone and Fernando Temprano-Coleto."
+    Experience:
+      - company: Yaskawa America, Inc. — Drives & Motion Division
+        position: Mechanical engineering intern
+        location: Franklin, WI
+        start_date: 2026-05
+        end_date: 2026-08
+        highlights:
+          - Designed and structurally validated a transfer tray for 507-lb power cells; reduced weight by 57.20%, unique parts by 22.22%,
+            and hardware count by 65.10%.
+          - Produced manufacturing drawings with weld callouts and maintained engineering data in SAP.
+          - Corrected mate, hardware, and configuration errors across three drive assemblies and updated cable-management drawings.
+    Leadership:
+      - label: MAE Undergraduate Council · Co-President
+        details: 2026-09 to present. Lead academic and community initiatives, including planning for Princeton's inaugural CAD-a-thon.
+      - label: Princeton Materials Research Society · Officer
+        details: 2026-09 to present. Organize professor seminars, field trips, and educational demonstrations.
+      - label: Colonial Club · House Manager and Officer
+        details: 2025-03 to present. Coordinate programming, member events, and house renovations.
+      - label: Princeton Robotics Club · Hexapod project lead and club admin
+        details: 2025-09 to 2026-05. Secured funding and led mechanical, electrical, and software development of an 18-DOF robot.
+      - label: Princeton University · Course assistant, grader and tutor
+        details: 2025-02 to 2025-12. Tutored and graded multivariable calculus and linear algebra.
+      - label: Princeton Engineering · Engineering Interactor
+        details: 2025-09 to 2026-05. Advised and oriented 13 prospective first-year engineering students.
+    Skills:
+      - name: Design
+        keywords: SOLIDWORKS, Fusion 360, Creo, Onshape, DFMA, GD&T
+      - name: Analysis and computing
+        keywords: Finite element analysis, Python, MATLAB, COMSOL, LabVIEW, Simulink
+      - name: Fabrication
+        keywords: CNC machining, manual lathe and mill, 3D printing, laser cutting, soft lithography
+      - name: Characterization training
+        keywords: XRD, SEM, AFM, TDTR, TEM (in training)

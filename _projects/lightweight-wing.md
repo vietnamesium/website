@@ -1,0 +1,22 @@
+---
+layout: page
+title: Lightweight wing
+description: A 1.76-lb wing that supported a 355-lb test load.
+img: assets/img/wing.jpg
+importance: 2
+related_publications: false
+---
+
+{% include figure.liquid path="assets/img/wing.jpg" class="img-fluid rounded" alt="Lightweight wing" %}
+
+**Team co-lead, structural design and manufacturing · MAE 321 · May 2025**
+
+Our team designed and manufactured a lightweight wing to withstand a 95.5-lbf downward tip load while minimizing mass and deflection under geometric and material constraints.
+
+Using PTC Creo, we optimized the aluminum beam, bulkheads, skin, and riveted connections through stress, displacement, buckling, and sensitivity analyses. We fabricated the components using CNC machining, waterjet cutting, and 3D printing.
+
+The completed wing weighed **1.76 lb** and supported **355 lbf** in physical testing, approximately **3.7 times** the required load.
+
+{% include figure.liquid path="assets/img/wing-analysis.jpg" class="img-fluid rounded" alt="Wing finite element displacement analysis" caption="Simulation informed the structural design." %}
+
+{% include figure.liquid path="assets/img/wing-load.jpg" class="img-fluid rounded" alt="Measured load and deflection for the wing" caption="Experimental load–deflection measurements." %}

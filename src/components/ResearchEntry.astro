@@ -1,0 +1,27 @@
+---
+import cv from "../data/cv.json";
+import ResearchTitle from "./ResearchTitle";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const study = cv.sections.Research.find((entry) => entry.id === id);
+if (!study) throw new Error(`Missing research entry in cv.json for ${id}`);
+---
+
+<section aria-labelledby={id}>
+  <h2 id={id}>
+    <ResearchTitle title={study.title} pdf={study.pdf} />
+  </h2>
+  <div class="mt-2 text-[0.95rem] text-muted">
+    <p>
+      {study.role} · {study.lab} · {study.period}
+    </p>
+    <p>Advised by {study.advisors}</p>
+  </div>
+  <div class="prose mt-4">
+    <slot />
+  </div>
+</section>

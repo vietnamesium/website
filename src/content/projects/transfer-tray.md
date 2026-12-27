@@ -2,15 +2,36 @@
 title: "Steel transfer tray"
 description: "A lighter, simpler service tool for 507-lb power cells."
 order: 4
-introduction: "I worked as a mechanical engineering intern in Yaskawa America’s Drives & Motion Division in summer 2026. I designed a custom steel transfer tray to help field technicians replace 507-lb power cells in medium-voltage drive units."
+subtitle: "Mechanical engineering intern at Yaskawa America, Drives & Motion Division · Summer 2026"
+introduction: "One of my projects during my internship at Yaskawa was to design a custom transfer tray that would enable field technicians to safely replace 507-lb power cells in medium-voltage drive units for a major customer."
 cover: "../../../assets/img/transfer-tray.jpg"
-alt: "Steel transfer tray"
+alt: "Steel tray with two upright handles, an open center and mounting flanges"
+coverCaption: "Final CAD assembly"
 figures:
   - src: ../../../assets/img/transfer-tray-analysis.jpg
-    alt: Finite element analysis of the steel transfer tray
-    caption: Structural analysis of the redesigned tray.
+    alt: "Finite element results for the tray frame, handle and mounting hardware"
+    caption: "Finite element structural analysis"
+    wide: true
+  - src: ../../../assets/img/transfer-tray-drawing.png
+    alt: "Dimensioned views of the tray with assembly details and a parts list"
+    caption: "First page of the engineering drawing"
+    wide: true
+  - src: ../../../assets/img/transfer-tray-integration.png
+    alt: "Side view of the tray aligned with the rails of an open drive cabinet"
+    caption: "Transfer tray integration at the power cell"
+  - src: ../../../assets/img/transfer-tray-drives.png
+    alt: "Two drive cabinets with the tray installed at different heights"
+    caption: "Transfer tray integration in the drive units"
 ---
 
-I redesigned the transfer mechanism in SOLIDWORKS using design for manufacture and assembly (DFMA) principles. I used geometric dimensioning and tolerancing (GD&T) on the drawings and checked the structure with finite element analysis. The design was approved for production.
+I reimagined the transfer mechanism, developed the assembly in SOLIDWORKS with DFMA/GD&T principles in mind, and validated its structural integrity through finite element analysis. The resulting design was approved for production.
 
-Compared with the previous design, the tray achieved a **57.20% reduction in weight**, **22.22% fewer unique parts**, and **65.10% fewer pieces of hardware**, while meeting the application's structural requirements.
+I created a manufacturing drawing for the transfer tray with weld callouts and uploaded the associated engineering data to SAP.
+
+## Compared to the previous design
+
+- **57.20% reduction in weight**
+- **22.22% fewer unique parts**
+- **65.10% reduction in hardware count**
+
+These improvements were achieved while satisfying the structural requirements of the application.

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { coursework } from "../src/data/coursework";
 import cv from "../src/data/cv.json" with { type: "json" };
 const site = "https://minhthanhnguyen.com";
 
@@ -20,20 +21,62 @@ test("The homepage is readable without images or executable scripts", async ({ p
     "ABOUT",
     "RESEARCH",
     "PROJECTS",
+    "COURSEWORK",
+    "ART",
     "CV",
   ]);
-  const profiles = page.getByRole("navigation", { name: "Profiles" });
-  await expect(profiles.getByRole("link")).toHaveText(["GitHub", "LinkedIn"]);
-  await expect(profiles.getByText("GitHub")).toHaveAttribute(
-    "href",
-    "https://github.com/vietnamesium",
+  await expect(page.locator('script[type="application/ld+json"]')).not.toContainText("github.com");
+  const fontURL = await page
+    .locator('link[rel="preload"][as="font"]')
+    .evaluate((link: HTMLLinkElement) => link.href);
+  expect(new URL(fontURL).origin).toBe(new URL(page.url()).origin);
+  expect(requests).toEqual([fontURL]);
+  await expect(title).toHaveCSS("font-family", /Quicksand/);
+  const families = await page.evaluate(async () => {
+    const fonts = await document.fonts.ready;
+    return Array.from(fonts)
+      .filter((font) => font.status === "loaded")
+      .map((font) => font.family);
+  });
+  expect(families).toEqual(["Quicksand Variable"]);
+});
+
+test("Arrow keys cycle through paintings and closing returns to the starting thumbnail", async ({
+  page,
+}) => {
+  await page.goto("/art/");
+  const first = page.locator(".image-preview").first();
+  await first.press("Enter");
+  const viewer = page.getByRole("dialog");
+  await expect(viewer).toHaveAccessibleName("Princeton University Chapel");
+  await page.keyboard.press("ArrowLeft");
+  await expect(viewer).toHaveAccessibleName("Self-Portrait");
+  await page.keyboard.press("ArrowRight");
+  await expect(viewer).toHaveAccessibleName("Princeton University Chapel");
+  await page.keyboard.press("ArrowRight");
+  await expect(viewer).toHaveAccessibleName("Toledo 1: Puente de San Martín");
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(first).toBeFocused();
+});
+
+test("Project arrow keys include the cover and return focus to the original image", async ({
+  page,
+}) => {
+  await page.goto("/projects/crabbot/");
+  const firstFigure = page.locator(".image-preview").nth(1);
+  await firstFigure.press("Enter");
+  const viewer = page.getByRole("dialog", { name: "CrabBot" });
+  await expect(viewer).toHaveAccessibleDescription("Our first CAD model (v1).");
+  await page.keyboard.press("ArrowLeft");
+  await expect(viewer.getByRole("img")).toHaveAccessibleName(
+    (await page.locator(".project-cover img").getAttribute("alt"))!,
   );
-  await expect(profiles.getByText("LinkedIn")).toHaveAttribute(
-    "href",
-    "https://www.linkedin.com/in/minhthanhxnguyen",
-  );
-  await expect(page.locator("footer")).toContainText("©");
-  expect(requests).toEqual([]);
+  await page.keyboard.press("ArrowLeft");
+  await expect(viewer).toHaveAccessibleDescription("The physical prototype of CrabBot v2.");
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  await expect(firstFigure).toBeFocused();
 });
 
 test.describe("Static portfolio", { tag: "@smoke" }, () => {
@@ -57,6 +100,73 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
     await expect(page.locator("math[display=block]")).toContainText("3.72");
   });
 
+  test("Art expands in place and loads the selected painting on demand", async ({ page }) => {
+    const requests = new Set<string>();
+    page.on("request", (request) => requests.add(request.url()));
+    await page.setViewportSize({ width: 1100, height: 850 });
+    await page.goto("/art/");
+    const previews = page.locator(".image-preview");
+    const first = previews.first();
+    const top = async (i: number) =>
+      previews.nth(i).evaluate((el) => el.getBoundingClientRect().top);
+    expect(await top(0)).toEqual(await top(1));
+    expect(await top(2)).toBeGreaterThan(await top(0));
+
+    const full = await page
+      .locator("figure a")
+      .first()
+      .evaluate((a: HTMLAnchorElement) => a.href);
+    expect(requests.has(full)).toBe(false);
+    const image = page.waitForResponse(full);
+    await first.click();
+    const viewer = page.getByRole("dialog", { name: "Princeton University Chapel" });
+    await expect(viewer).toBeVisible();
+    await expect(viewer.getByRole("heading")).toHaveText("Princeton University Chapel");
+    await expect(viewer).toHaveAccessibleDescription("12″ × 16″ Oil on Canvas, 2024");
+    await expect(viewer.locator(".image-label")).toHaveCSS("text-align", "center");
+    expect((await image).ok()).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(viewer).toBeHidden();
+    await expect(first).toBeFocused();
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    expect(await top(1)).toBeGreaterThan(await top(0));
+    await first.press("Enter");
+    await page.getByRole("button", { name: "Previous painting" }).click();
+    await expect(page.getByRole("dialog")).toHaveAccessibleName("Self-Portrait");
+    await expect(page.getByRole("dialog")).toHaveAccessibleDescription(
+      "12″ × 16″ Oil on Canvas 07/11/2023",
+    );
+    await page.getByRole("button", { name: "Next painting" }).click();
+    await expect(page.getByRole("dialog")).toHaveAccessibleName("Princeton University Chapel");
+    await viewer.getByRole("button", { name: "Close artwork" }).click();
+    await expect(viewer).toBeHidden();
+    await expect(page).toHaveURL(/\/art\/$/);
+  });
+
+  test("Other projects have their own gallery below the project links", async ({ page }) => {
+    await page.goto("/projects/");
+    const other = page.getByRole("region", { name: "Other projects" });
+    const images = other.locator(".image-preview");
+    await expect(images).toHaveCount(5);
+    await images.first().click();
+    const viewer = page.getByRole("dialog");
+    await expect(viewer).toHaveAccessibleName("Robotic arm design");
+    await expect(viewer).toHaveAccessibleDescription("Fusion 360");
+    await page.getByRole("button", { name: "Previous image" }).click();
+    await expect(viewer).toHaveAccessibleName("Basketball shooting form assistant");
+    await page.keyboard.press("Escape");
+    await page.getByRole("link", { name: /Hexapod/ }).click();
+    await expect(page).toHaveURL(/\/projects\/hexapod\/$/);
+    await expect(page.locator(".project")).toContainText("self-directed summer project");
+    await expect(page.locator(".project figure")).toHaveCount(6);
+    await expect(page.locator(".project figcaption")).toContainText([
+      "Hexapod v1 physical prototype",
+      "Hexapod joint visualization in RViz",
+      "Gazebo gait simulations",
+    ]);
+  });
+
   test("Public routes, assets, CV and private contact details", async ({ page, request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     const routes = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => {
@@ -69,6 +179,8 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
         "/",
         "/cv/",
         "/research/",
+        "/coursework/",
+        "/art/",
         "/projects/",
         "/projects/lightweight-wing/",
       ]),
@@ -80,13 +192,28 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
       expect(response?.status(), path).toBe(200);
       expect(await response!.text()).not.toMatch(/mailto:|[\w.+-]+@princeton\.edu/i);
       await expect(page.locator("main h1")).toBeVisible();
+      const footer = page.locator("footer");
+      await expect(footer.getByRole("link")).toHaveText(["LinkedIn"]);
+      await expect(footer.getByRole("link")).toHaveAttribute(
+        "href",
+        "https://www.linkedin.com/in/minhthanhxnguyen",
+      );
+      await expect(footer.getByText("minhthanh [at] princeton [dot] edu")).toBeVisible();
+      await expect(footer).toContainText(/© \d{4} Minh Thanh Nguyen/);
+      await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
         new URL(path, site).href,
       );
-      await expect(
-        page.locator('script:not([type="application/ld+json"]),astro-island'),
-      ).toHaveCount(0);
+      await expect(page.locator("astro-island")).toHaveCount(0);
+      const scripts = page.locator('script:not([type="application/ld+json"])');
+      const isProject = /^\/projects\/[^/]+\/$/.test(path);
+      const hasViewer = isProject || path === "/projects/" || path === "/art/";
+      await expect(scripts).toHaveCount(hasViewer ? 1 : 0);
+      if (hasViewer) {
+        await expect(scripts).toHaveAttribute("type", "module");
+        await expect(scripts).not.toHaveAttribute("src");
+      }
       const data = await page.evaluate(() => ({
         width: document.documentElement.scrollWidth,
         ids: Array.from(document.querySelectorAll("[id]"), (n) => n.id),
@@ -106,13 +233,82 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
           ),
         ).toBe(true);
       }
+      if (isProject) {
+        const previews = page.locator(".project .image-preview");
+        const images = page.locator(".project img");
+        await expect(previews).toHaveCount(await images.count());
+        await expect(page.locator(".project figcaption")).toHaveCount(await images.count());
+        await previews.first().click();
+        const viewer = page.getByRole("dialog");
+        await expect(viewer).toHaveAccessibleName(await page.locator("main h1").innerText());
+        await expect(viewer).toHaveAccessibleDescription(
+          await page.locator(".project-cover figcaption").innerText(),
+        );
+        const previous = page.getByRole("button", { name: "Previous image" });
+        const next = page.getByRole("button", { name: "Next image" });
+        if ((await images.count()) > 1) {
+          await previous.click();
+          await expect(viewer).toHaveAccessibleDescription(
+            await page.locator(".project figcaption").last().innerText(),
+          );
+          await next.click();
+          await expect(viewer.getByRole("img")).toHaveAccessibleName(
+            (await images.first().getAttribute("alt"))!,
+          );
+        } else {
+          await expect(previous.or(next)).toHaveCount(0);
+        }
+        await viewer.getByRole("button", { name: "Close image" }).click();
+        await expect(viewer).toBeHidden();
+      }
+      if (path === "/art/") {
+        const works = page.locator("figure");
+        await expect(works).toHaveCount(19);
+        await expect(works.first().getByRole("heading")).toHaveText("Princeton University Chapel");
+        await expect(works.last()).toContainText("07/11/2023");
+        await expect(page.locator("main")).not.toContainText("Eternal Faith");
+      }
+      if (path === "/coursework/") {
+        for (const { id, title, abstract } of coursework) {
+          const entry = page.locator(`section[aria-labelledby="${id}"]`);
+          await expect(
+            entry.getByRole("heading").getByRole("link", { name: title }),
+          ).toHaveAttribute("href", `/coursework/${id}.pdf`);
+          await expect(entry).toContainText(abstract);
+        }
+      }
       if (path === "/cv/") {
         const text = await page.locator("main").innerText();
         for (const section of Object.keys(cv.sections)) expect(text).toContain(section);
         for (const item of cv.sections.Experience) expect(text).toContain(item.company);
+        for (const item of [...cv.sections.Research, ...cv.sections.Projects]) {
+          expect(text).toContain(item.title);
+          for (const highlight of item.highlights) expect(text).toContain(highlight);
+        }
+      }
+      if (path === "/research/" || path === "/cv/") {
+        for (const { id, title, advisors, pdf } of cv.sections.Research) {
+          const heading = page.getByRole("heading", { name: title, exact: true });
+          await expect(heading).toBeVisible();
+          const link = heading.getByRole("link");
+          if (pdf) await expect(link).toHaveAttribute("href", pdf);
+          else await expect(link).toHaveCount(0);
+          if (path === "/research/") {
+            await expect(heading).toHaveAttribute("id", id);
+            await expect(page.locator(`section[aria-labelledby="${id}"]`)).toContainText(advisors);
+          }
+        }
       }
     }
-    for (const link of anchors)
-      expect(targets.has(link) || routes.includes(link), link).toBeTruthy();
+    for (const link of anchors) {
+      if (link.endsWith(".webp") || link.endsWith(".pdf")) {
+        const file = await request.head(link);
+        expect(file.status(), link).toBe(200);
+        const type = link.endsWith(".pdf") ? "application/pdf" : "image/webp";
+        expect(file.headers()["content-type"], link).toContain(type);
+      } else {
+        expect(targets.has(link) || routes.includes(link), link).toBeTruthy();
+      }
+    }
   });
 });

@@ -1,14 +1,16 @@
-import { name, profiles } from "../data/site";
+import { name, contact, linkedIn } from "../data/site";
 export default function Footer() {
   return (
     <footer className="frame mt-auto text-center text-sm text-muted">
-      <nav aria-label="Profiles" className="flex justify-center gap-6">
-        {profiles.map(({ label, href }) => (
-          <a key={href} href={href} rel="me">
-            {label}
-          </a>
-        ))}
-      </nav>
+      <div className="flex flex-col items-center justify-center gap-1 sm:flex-row sm:gap-3">
+        <a href={linkedIn} rel="me">
+          LinkedIn
+        </a>
+        <span className="hidden sm:inline" aria-hidden="true">
+          ·
+        </span>
+        <span>{contact}</span>
+      </div>
       <p className="mt-2 text-xs">
         © {new Date().getUTCFullYear()} {name}
       </p>

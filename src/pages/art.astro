@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import { artworks } from "../data/art";
+import ImageViewer from "../components/ImageViewer.astro";
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="Art"
+  description="Oil and acrylic paintings and digital art by Minh Thanh Nguyen."
+  image={artworks[0].src}
+>
+  <h1>Art</h1>
+  <div class="art-grid grid grid-cols-1 gap-x-9 gap-y-10 sm:grid-cols-2">
+    {artworks.map(({ src, title, details, alt }, index) => (
+      <figure>
+        <ImageViewer
+          kind="artwork"
+          src={src}
+          alt={alt}
+          title={title}
+          details={details}
+          index={index}
+          count={artworks.length}
+        >
+          <Image
+            src={src}
+            alt={alt}
+            width={576}
+            widths={[360, 576, 864, 1152]}
+            sizes="(max-width: 639px) 78vw, (max-width: 960px) calc(45vw - 1.125rem), 414px"
+            quality={85}
+            loading={index < 2 ? "eager" : "lazy"}
+            class="mx-auto rounded-none object-contain"
+          />
+        </ImageViewer>
+        <figcaption class="mt-4 text-[0.95rem]">
+          <h2 class="text-xl">{title}</h2>
+          {details && <p class="mt-1">{details}</p>}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</Page>
+
+<style>
+  .art-grid img {
+    width: 78vw;
+    max-height: min(55svh, 22rem);
+  }
+  @media (min-width: 640px) {
+    .art-grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      max-height: 60svh;
+    }
+  }
+</style>

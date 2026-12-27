@@ -15,6 +15,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",
     "@astrojs/react": "7.1.11",
+    "@fontsource-variable/quicksand": "6.0.0",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.5.3",
     "oxc-transform-react": "0.156.0",

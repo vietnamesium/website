@@ -8,6 +8,7 @@ import katex from "rehype-katex";
 export default defineConfig({
   site: "https://minhthanhnguyen.com",
   output: "static",
+  publicDir: "./assets/public",
   trailingSlash: "always",
   build: { inlineStylesheets: "always" },
   integrations: [react({ compiler: true })],

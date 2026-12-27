@@ -1,0 +1,24 @@
+---
+import Page from "../layouts/Page.astro";
+import ResearchTitle from "../components/ResearchTitle";
+import { coursework } from "../data/coursework";
+---
+
+<Page
+  title="Coursework"
+  description="Selected final papers and projects on cobalt blue, thermal transport in bilayer graphene, Sod’s shock tube problem, and microfluidic chips."
+  narrow
+>
+  <h1>Coursework</h1>
+  <article class="space-y-10">
+    {coursework.map(({ id, title, details, abstract }) => (
+      <section aria-labelledby={id}>
+        <h2 id={id}>
+          <ResearchTitle title={title} pdf={`/coursework/${id}.pdf`} />
+        </h2>
+        <p class="mt-2 text-[0.95rem] text-muted">{details}</p>
+        <p class="mt-4">{abstract}</p>
+      </section>
+    ))}
+  </article>
+</Page>

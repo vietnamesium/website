@@ -6,12 +6,12 @@ export const sections = [
   { label: "ABOUT", href: "/" },
   { label: "RESEARCH", href: "/research/" },
   { label: "PROJECTS", href: "/projects/" },
+  { label: "COURSEWORK", href: "/coursework/" },
+  { label: "ART", href: "/art/" },
   { label: "CV", href: "/cv/" },
 ];
-export const profiles = [
-  { label: "GitHub", href: "https://github.com/vietnamesium" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/minhthanhxnguyen" },
-];
+export const linkedIn = "https://www.linkedin.com/in/minhthanhxnguyen";
+
 export async function projects() {
   const entries = await getCollection("projects");
   return entries

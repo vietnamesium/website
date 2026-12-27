@@ -1,99 +1,173 @@
 {
   "name": "Minh Thanh Nguyen",
-  "label": "Mechanical engineering at Princeton University",
-  "location": "Princeton, NJ",
-  "summary": "Mechanical engineering student working on thermal engineering, materials, and mechanical design.",
+  "summary": "Minh Thanh Nguyen’s education, research, engineering projects, and leadership experience at Princeton University and Yaskawa America.",
   "sections": {
     "Education": [
       {
         "institution": "Princeton University",
-        "area": "Mechanical Engineering with a minor in Materials Science & Engineering",
-        "studyType": "B.S.E.",
-        "highlights": [
-          "I expect to graduate in May 2027.",
-          "Coursework includes phase transformations, nanoscale energy transport, solid-state electronic devices, micro-nanofabrication, mechanical design, modern control systems, and energy conversion."
-        ],
-        "period": "September 2023 to May 2027"
-      }
-    ],
-    "Research": [
-      {
-        "label": "Senior thesis researcher at Sood Lab, Princeton University",
-        "details": "I am developing a platform to stabilize temperature with a liquid crystal thermal switch under the supervision of Professor Aditya Sood.",
-        "period": "September 2026 to May 2027"
-      },
-      {
-        "label": "Independent research at Complex Fluids Group, Princeton University",
-        "details": "I derived a Graetz model and implemented a Crank–Nicolson solver to study thermal resistance in microchannels. Professor Howard Stone and Nan Hu advised the project.",
-        "period": "January 2026 to May 2026"
-      },
-      {
-        "label": "OURSIP summer research intern at Complex Fluids Group, Princeton University",
-        "details": "I studied pervaporation-driven crystal nucleation in microfluidics, fabricated PDMS chips and analyzed fluorescence microscopy images. Professor Howard Stone and Fernando Temprano-Coleto advised the project.",
-        "period": "June 2024 to August 2024"
-      }
-    ],
-    "Experience": [
-      {
-        "company": "Yaskawa America, Inc. — Drives & Motion Division",
-        "position": "Mechanical engineering intern",
-        "location": "Franklin, WI",
-        "highlights": [
-          "Designed and structurally validated a transfer tray for 507-lb power cells. The design reduced weight by 57.20%, unique parts by 22.22%, and hardware count by 65.10%.",
-          "Produced manufacturing drawings with weld callouts and maintained engineering data in SAP.",
-          "Corrected mate, hardware, and configuration errors across three drive assemblies and updated cable-management drawings."
-        ],
-        "period": "May 2026 to August 2026"
-      }
-    ],
-    "Leadership": [
-      {
-        "label": "Co-President at MAE Undergraduate Council",
-        "details": "Lead academic and community initiatives, including planning for Princeton's inaugural CAD-a-thon.",
-        "period": "September 2026 to present"
-      },
-      {
-        "label": "Officer at Princeton Materials Research Society",
-        "details": "Organize professor seminars, field trips, and educational demonstrations.",
-        "period": "September 2026 to present"
-      },
-      {
-        "label": "House Manager and Officer at Colonial Club",
-        "details": "Coordinate programming, member events, and house renovations.",
-        "period": "March 2025 to present"
-      },
-      {
-        "label": "Hexapod project lead and club admin at Princeton Robotics Club",
-        "details": "Secured funding and led mechanical, electrical, and software development of an 18-DOF robot.",
-        "period": "September 2025 to May 2026"
-      },
-      {
-        "label": "Course assistant, grader and tutor at Princeton University",
-        "details": "Tutored and graded multivariable calculus and linear algebra.",
-        "period": "February 2025 to December 2025"
-      },
-      {
-        "label": "Engineering Interactor at Princeton Engineering",
-        "details": "Advised and oriented 13 prospective first-year engineering students.",
-        "period": "September 2025 to May 2026"
+        "location": "Princeton, NJ",
+        "period": "Sep 2023 – May 2027 (expected)",
+        "degree": "B.S.E. in Mechanical Engineering",
+        "minor": "Minor in Materials Science & Engineering",
+        "coursework": [
+          {
+            "name": "Graduate-Level Coursework",
+            "keywords": "Phase Transformations in Materials, Nanoscale Energy Transport, Characterization of Materials (planned for spring 2027)"
+          },
+          {
+            "name": "Relevant Coursework",
+            "keywords": "Solid-State Electronic Devices, Micro-Nanofabrication & Thin-Film Processing, Mechanical Design, Modern Control Systems, Energy Conversion, Computational Materials Design & Discovery (planned for spring 2027)"
+          }
+        ]
       }
     ],
     "Skills": [
       {
         "name": "Design",
-        "keywords": "SOLIDWORKS, Fusion 360, Creo, Onshape, DFMA, GD&T"
+        "keywords": "SOLIDWORKS, Fusion 360, Creo, Onshape, Design for Manufacturing and Assembly (DFMA), Geometric Dimensioning and Tolerancing (GD&T)"
       },
       {
-        "name": "Analysis and computing",
-        "keywords": "Finite element analysis, Python, MATLAB, COMSOL, LabVIEW, Simulink"
+        "name": "Analysis & Computing",
+        "keywords": "Finite Element Analysis (FEA), Python, MATLAB, COMSOL Multiphysics, LabVIEW, Simulink"
       },
       {
-        "name": "Fabrication",
-        "keywords": "CNC machining, manual lathe and mill, 3D printing, laser cutting, soft lithography"
+        "name": "Laboratory & Characterization",
+        "keywords": "Soft lithography",
+        "training": "X-ray diffraction (XRD), scanning electron microscopy (SEM), atomic force microscopy (AFM), time-domain thermoreflectance (TDTR), and transmission electron microscopy (TEM)"
       },
       {
-        "name": "Characterization training",
-        "keywords": "XRD, SEM, AFM, TDTR, TEM (in training)"
+        "name": "Manufacturing",
+        "keywords": "Computer numerical control (CNC) machining, manual lathe, manual mill, drill press, band saw, 3D printing, laser cutting"
+      }
+    ],
+    "Research": [
+      {
+        "id": "thermal-stabilization",
+        "title": "Active Thermal Stabilization System for a Liquid Crystal Thermal Switch",
+        "role": "Senior Thesis",
+        "lab": "Sood Lab",
+        "advisors": "Professor Aditya Sood",
+        "period": "Sep 2026 – Present",
+        "location": "Princeton, NJ",
+        "highlights": [
+          "Fabricating liquid crystal cells and refining methods for measuring how an applied electric field affects interfacial thermal resistance.",
+          "Using a lamp for contactless heating and an infrared camera to measure the temperature of each cell.",
+          "Running finite element simulations in COMSOL and developing a feedback control system for thermal stabilization."
+        ]
+      },
+      {
+        "id": "microchannels",
+        "title": "Graetz-Based Modeling of Thermal Resistance in Microchannels",
+        "pdf": "/research/graetz-microchannels.pdf",
+        "role": "Semester Independent Research",
+        "lab": "Complex Fluids Group",
+        "advisors": "Professor Howard Stone and Nan Hu",
+        "period": "Jan 2026 – May 2026",
+        "location": "Princeton, NJ",
+        "highlights": [
+          "Developed a reduced Graetz model for a high-aspect-ratio microchannel with asymmetric thermal boundary conditions to study how thermal resistance varies with the Péclet number.",
+          "Derived and nondimensionalized the governing advection–diffusion equation and implemented a Crank–Nicolson finite-difference solver to compute temperature fields and heated-wall thermal resistance.",
+          "Found that thermal resistance followed a power law at high Péclet numbers. The simulations yielded a fitted exponent of −0.343, consistent with the theoretical prediction of −1/3."
+        ]
+      },
+      {
+        "id": "crystal-nucleation",
+        "title": "Pervaporation-Driven Crystal Nucleation in Microfluidics",
+        "role": "Summer Research Internship (OURSIP)",
+        "lab": "Complex Fluids Group",
+        "advisors": "Professor Howard Stone and Fernando Temprano-Coleto",
+        "period": "Jun 2024 – Aug 2024",
+        "location": "Princeton, NJ",
+        "highlights": [
+          "Designed silicon wafer molds in Adobe Illustrator and fabricated dozens of PDMS chips using soft lithography.",
+          "Redesigned a moisture-absorbing airflow meter to regulate multiple air-supply channels independently, reducing a potential source of measurement error.",
+          "Collected fluorescence microscopy images and analyzed the data in MATLAB."
+        ]
+      }
+    ],
+    "Experience": [
+      {
+        "company": "Yaskawa America, Inc. – Drives & Motion Division",
+        "role": "Mechanical Engineering Intern",
+        "focus": "SOLIDWORKS · Sheet Metal Design",
+        "location": "Franklin, WI",
+        "period": "May 2026 – Aug 2026",
+        "highlights": [
+          "Designed a custom mild-steel transfer tray for 507-lb power cells. The new tray weighed 57.20% less and used 65.10% fewer pieces of hardware and 22.22% fewer unique parts.",
+          "Created a manufacturing drawing for the transfer tray with weld callouts and uploaded the associated engineering data to SAP.",
+          "Fully defined three large drive assemblies in SOLIDWORKS by diagnosing and correcting mate, hardware, and configuration errors.",
+          "Updated frame drawings to include M4 cable-tie mounts for improved cable management."
+        ]
+      }
+    ],
+    "Projects": [
+      {
+        "title": "Structural Optimization and Fabrication of a Lightweight Aircraft Wing",
+        "role": "Team Co-Lead, Structural Design & Manufacturing",
+        "period": "May 2025",
+        "location": "Princeton, NJ",
+        "highlights": [
+          "Co-led the design and optimization of a lightweight wing in Creo. Assigned components to team members and coordinated stress, displacement, buckling, and sensitivity analyses to minimize mass while meeting a 95.5-lbf tip-load requirement.",
+          "Coordinated CNC machining, waterjet cutting, 3D printing, and riveted assembly. Validated the design by load-testing the 1.76-lb wing to 355 lbf, 3.7 times the required load."
+        ]
+      },
+      {
+        "title": "Wind-Tunnel Analysis of Perforated Spheres – Inspired by the Airless Basketball",
+        "role": "Experimental Aerodynamics Project",
+        "period": "May 2025",
+        "location": "Princeton, NJ",
+        "highlights": [
+          "Tested smooth, dimpled, and perforated spheres in a wind tunnel at speeds up to 80 mph. Measured lift and drag and calculated Reynolds numbers and drag coefficients to quantify the effects of surface geometry and boundary-layer behavior.",
+          "Compared force measurements with dye visualization in a water channel. Small perforations slightly reduced the drag coefficient, while the largest perforations produced the most drag. Dye residence time fell from about 5 seconds to 2 seconds as the openings grew larger."
+        ]
+      },
+      {
+        "title": "Vision-Guided Robotic Waste Sorter",
+        "role": "Embedded Systems & Computer Vision Project at Columbia University’s MakeCU Hardware Hackathon",
+        "period": "Nov 2025",
+        "location": "New York, NY",
+        "highlights": [
+          "Designed the sorting mechanism and developed embedded software for a Raspberry Pi. Integrated a Pi Camera, ultrasonic sensing, and servo control to route waste automatically into trash or recycling bins.",
+          "Built and trained a PyTorch computer vision model on a labeled waste dataset, achieving 99.8% classification accuracy. Integrated the model into the Raspberry Pi vision pipeline."
+        ]
+      }
+    ],
+    "Leadership": [
+      {
+        "title": "Mechanical and Aerospace Engineering Undergraduate Council",
+        "role": "Co-President",
+        "period": "Sep 2026 – Present",
+        "details": "Organize academic and community-building events for MAE students, including industry and startup tours, educational field trips, and seminars. Lead planning for Princeton’s inaugural CAD-a-thon."
+      },
+      {
+        "title": "Princeton Materials Research Society",
+        "role": "Officer",
+        "period": "Sep 2026 – Present",
+        "details": "Organize faculty seminars, field trips, and educational study breaks, including a demonstration of how tempering chocolate promotes the formation of stable Phase V crystals in cocoa butter."
+      },
+      {
+        "title": "Colonial Club",
+        "role": "House Manager and Officer",
+        "period": "Mar 2025 – Present",
+        "details": "Coordinated university-wide programs, members-only events, and house renovations. Retention increased by 21% for the Class of 2026 and reached 90% for the Class of 2027. Overall club membership grew by 30% over two years."
+      },
+      {
+        "title": "Course Assistant",
+        "role": "Tutor and Grader",
+        "period": "Feb 2025 – Dec 2025",
+        "details": "Provided individual and group tutoring for a 91-student multivariable calculus course in the fall and a 129-student linear algebra course in the spring."
+      },
+      {
+        "title": "Princeton Robotics Club",
+        "role": "Hexapod Project Lead and Club Administrator",
+        "period": "Sep 2025 – May 2026",
+        "details": "Secured club funding to expand a personal hexapod project into a team effort. Led mechanical, electrical, and software development of a robot with 18 degrees of freedom."
+      },
+      {
+        "title": "Engineering Interactor",
+        "role": "Advisor",
+        "period": "Sep 2025 – May 2026",
+        "details": "Advised and oriented 13 prospective first-year engineering students in a program serving 448 students across Princeton Engineering."
       }
     ]
   }

@@ -6,13 +6,21 @@ Use Node.js 24 and the pnpm version in `package.json`. Install pnpm directly. Do
 | --- | --- |
 | About, research or a route | `src/pages/` |
 | Project text and figures | `src/content/projects/*.md` |
+| Other projects and their images | `src/data/other-projects.ts` |
 | Project fields | `src/content.config.ts` |
 | Navigation, contact and profiles | `src/data/site.ts` |
-| CV | `src/data/cv.json` |
+| CV and shared research titles, roles, labs, dates and advisors | `src/data/cv.json` |
 | Header, sidebar, footer and CV layout | `src/components/` |
 | Metadata and page shell | `src/layouts/Page.astro` |
 | Tailwind and shared styles | `src/styles/site.css` |
 | Original images | `assets/img/` |
+| Browser and home screen icons | `assets/img/cube-64.png` and `assets/img/cube-180.png` use transparent backgrounds. |
+| Public research PDFs | `assets/public/research/` |
+| Coursework titles, course information and abstracts | `src/data/coursework.ts` |
+| Coursework PDFs | `assets/public/coursework/<id>.pdf` |
+| Art order, titles, dimensions, dates and alt text | `src/data/art.ts` |
+| Expanded art and project images | `src/components/ImageViewer.astro` |
+| Original artwork images | `assets/img/art/` |
 | Browser checks and timing | `tests/` |
 | GitHub Actions | `ci/site.ts`, followed by `pnpm ci:generate` |
 
@@ -20,8 +28,8 @@ Use Node.js 24 and the pnpm version in `package.json`. Install pnpm directly. Do
 
 Astro builds static documents. Vite uses Rolldown, Tailwind supplies styles and the React 19 integration enables the Oxc React Compiler. The existing React components render to HTML at build time. The compiler applies to client components. No page currently hydrates React.
 
-- Put the complete text and links in HTML. Keep CSS inline and use system fonts. Native links and the Popover API handle navigation.
-- For a feature that needs JavaScript, isolate the interactive part in its own component. Load it on the page that needs it with `client:visible` or `client:idle`. Keep a usable HTML fallback. Update the browser check for that route only and measure the change.
+- Put the complete text and links in HTML. Keep CSS inline. Self-host Quicksand through Fontsource and preload only the Latin variable font. Use system fonts as a fallback. Native links and the Popover API handle navigation.
+- Keep JavaScript in the component and route that use it. Art and Projects use native popover buttons for navigation and a small Astro script for keyboard shortcuts and focus restoration. For interactive React components, use `client:visible` or `client:idle`. Keep a usable HTML fallback. Update the browser check for that route only and measure the change.
 - Use Astro’s `Image` component with dimensions, descriptive alt text and responsive widths. Defer offscreen images. Keep the portrait asynchronous.
 - Write inline LaTeX between single dollar signs. Put display equations between lines containing `$$`. The build converts both to native MathML. See [the wing calculation](../src/content/projects/lightweight-wing.md).
 
@@ -29,7 +37,9 @@ Astro builds static documents. Vite uses Rolldown, Tailwind supplies styles and 
 
 Write concise first-person prose. Keep measured results, predictions and unfinished work distinct. Use the obfuscated contact from `src/data/site.ts`. Keep plain email addresses, phone numbers, credentials and private documents out of source and output.
 
-Copy a project Markdown file to add a project. Its filename sets the URL. Set a unique order and update the cover, alt text and figures. The index, sidebar and sitemap use the collection. Add the matching GitHub Pages route as described in [operations](OPERATIONS.md).
+To link a research write-up, put the public PDF in `assets/public/research/` and set the matching entry’s `pdf` in `src/data/cv.json` to `/research/filename.pdf`. Research and CV share the link. Omit `pdf` until the write-up is available.
+
+Copy a project Markdown file to add a project. Its filename sets the URL. Set a unique order. Use the short description on the index and keep the full write-up and images on the detail page. The viewer shows the cover first, followed by figures in page order. Give every image a caption and alt text. Set `wide: true` for figures that need both columns. The index, sidebar and sitemap use the collection. Add the matching GitHub Pages route as described in [operations](OPERATIONS.md).
 
 ```sh
 pnpm exec playwright install chromium

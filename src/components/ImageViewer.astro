@@ -1,0 +1,229 @@
+---
+import { getImage } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  title: string;
+  details?: string;
+  index: number;
+  count: number;
+  kind?: "artwork" | "image";
+}
+
+const { src, alt, title, details, index, count, kind = "image" } = Astro.props;
+const full = await getImage({ src, quality: 92 });
+const viewerId = (position: number) => `viewer-${(position + count) % count}`;
+const id = viewerId(index);
+const name = kind === "artwork" ? title : alt;
+const item = kind === "artwork" ? "painting" : "image";
+---
+
+<button
+  type="button"
+  popovertarget={id}
+  aria-label={`Enlarge ${name}`}
+  class="image-preview block w-full cursor-zoom-in"
+>
+  <slot />
+</button>
+
+<div
+  id={id}
+  popover="auto"
+  role="dialog"
+  aria-labelledby={`${id}-title`}
+  aria-describedby={details ? `${id}-details` : undefined}
+  class="image-viewer"
+>
+  <button
+    type="button"
+    popovertarget={id}
+    popovertargetaction="hide"
+    aria-label={`Close ${kind}`}
+    autofocus
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.6" />
+    </svg>
+  </button>
+  <a
+    href={full.src}
+    aria-label={`Open ${name} at full resolution`}
+    class:list={["mx-auto block w-fit cursor-zoom-in", { "bg-page": src.format === "png" }]}
+  >
+    <span
+      role="img"
+      aria-label={alt}
+      style={{ "--full-image": `url("${full.src}")`, "--ratio": src.width / src.height }}
+    ></span>
+  </a>
+  <div class="image-label">
+    <h2 id={`${id}-title`}>{title}</h2>
+    {details && <p id={`${id}-details`}>{details}</p>}
+  </div>
+</div>
+
+<!-- Keep controls outside the popover so navigation replaces the open image. -->
+<div class="image-controls">
+  {count > 1 &&
+    [-1, 1].map((step) => (
+      <button
+        type="button"
+        popovertarget={viewerId(index + step)}
+        aria-label={`${step < 0 ? "Previous" : "Next"} ${item}`}
+        aria-keyshortcuts={step < 0 ? "ArrowLeft" : "ArrowRight"}
+      >
+        <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d={step < 0 ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7"}
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+        </svg>
+      </button>
+    ))}
+</div>
+
+<style>
+  .image-viewer {
+    --viewer-width: 96vw;
+    --controls-space: 14rem;
+    position: fixed;
+    inset: 0 0 2rem;
+    margin: auto;
+    padding: 0;
+    background: transparent;
+    color: white;
+  }
+  .image-viewer::backdrop {
+    pointer-events: none;
+  }
+  /* Only fetch the large file on opening, even with JavaScript disabled. */
+  .image-viewer:popover-open [role="img"] {
+    display: block;
+    aspect-ratio: var(--ratio);
+    width: min(var(--viewer-width), (100dvh - var(--controls-space)) * var(--ratio));
+    background: var(--full-image) center / contain no-repeat;
+  }
+  .image-label {
+    width: max-content;
+    max-width: min(90vw, var(--viewer-width));
+    margin: 0.875rem auto 0;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .image-label h2 {
+    color: inherit;
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+  }
+  .image-label p {
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    color: #d4dfe6;
+  }
+  @media (min-width: 640px), (orientation: landscape) {
+    .image-viewer {
+      --viewer-width: calc(100vw - 8rem);
+      --controls-space: 7rem;
+      bottom: 0;
+    }
+  }
+  .image-viewer button {
+    position: fixed;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  .image-viewer :focus-visible {
+    outline-color: white;
+  }
+  :global(html:has(.image-viewer:popover-open)) {
+    overflow: hidden;
+  }
+  @supports not selector(:popover-open) {
+    .image-viewer {
+      position: static;
+      color: var(--color-link);
+      text-align: center;
+    }
+    .image-viewer a::after {
+      content: "View full size";
+    }
+    .image-viewer button,
+    .image-label {
+      display: none;
+    }
+    .image-preview {
+      cursor: default;
+    }
+  }
+  .image-controls {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0.5rem;
+    background: rgb(8 14 20 / 94%);
+    color: white;
+  }
+  .image-viewer:popover-open + .image-controls {
+    display: flex;
+  }
+  .image-controls button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    outline-color: white;
+  }
+  .image-controls button:hover {
+    background: rgb(255 255 255 / 14%);
+  }
+  @media (max-width: 639px) and (orientation: portrait) {
+    .image-controls {
+      align-items: end;
+      padding-inline: 1rem;
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+  }
+</style>
+
+<script>
+  // Record the thumbnail before rapid navigation can coalesce popover toggle events.
+  let opener: HTMLButtonElement | null = null;
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const preview = event.target.closest<HTMLButtonElement>(".image-preview");
+    if (preview) opener = preview;
+  });
+
+  document.addEventListener(
+    "toggle",
+    (event) => {
+      const viewer = event.target;
+      if (!opener || !(viewer instanceof HTMLElement) || !viewer.matches(".image-viewer")) return;
+      if (document.querySelector(".image-viewer:popover-open")) return;
+      opener.focus({ preventScroll: true });
+      opener = null;
+    },
+    true,
+  );
+
+  document.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (!CSS.supports("selector(:popover-open)")) return;
+    const controls = document.querySelector(".image-viewer:popover-open + .image-controls");
+    if (!controls) return;
+    event.preventDefault();
+    controls.querySelector<HTMLButtonElement>(`[aria-keyshortcuts="${event.key}"]`)?.click();
+  });
+</script>

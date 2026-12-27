@@ -1,82 +1,57 @@
 ---
 import { Image } from "astro:assets";
 import Page from "../layouts/Page.astro";
-import { name, contact, profiles } from "../data/site";
+import { name, contact, linkedIn } from "../data/site";
 import portrait from "../../assets/img/minh.jpg";
-import crabBot from "../../assets/img/crabbot-v8.jpg";
 const person = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Person",
   name,
   url: Astro.site,
   affiliation: { "@type": "CollegeOrUniversity", name: "Princeton University" },
-  sameAs: profiles.map((profile) => profile.href),
+  sameAs: [linkedIn],
 });
 ---
 
-<Page description="Minh Thanh Nguyen studies mechanical engineering and materials science at Princeton University. His work includes thermal engineering and robotics.">
+<Page description="Engineering portfolio of Minh Thanh Nguyen, a senior at Princeton University studying Mechanical Engineering and minoring in Materials Science & Engineering.">
   <script is:inline type="application/ld+json" set:html={person} />
   <section aria-labelledby="name" class="intro">
-    <div class="identity">
-      <h1 id="name" class="font-light">{name}</h1>
-      <p class="text-muted">Princeton University</p>
-    </div>
     <Image
       src={portrait}
       alt={name}
       widths={[144, 216, 432, 648]}
-      sizes="(max-width: 660px) 24vw, 216px"
+      sizes="(max-width: 960px) 22.5vw, 216px"
       width={216}
       loading="eager"
       decoding="async"
       class="portrait"
     />
+    <div class="identity">
+      <h1 id="name" class="font-light">
+        {name}
+      </h1>
+      <p class="text-muted">Princeton University</p>
+    </div>
     <div class="bio prose">
       <p>
-        I’m a senior in mechanical engineering with a minor in materials science and engineering.
-        For my thesis in the <a href="/research/#thermal-stabilization">Sood Lab</a>, I’m building a
-        liquid crystal platform to help stabilize chip temperatures.
+        Hi! I am a senior at Princeton University studying Mechanical Engineering and minoring in
+        Materials Science &amp; Engineering. I am currently conducting my senior thesis in the Sood
+        Lab, developing a novel liquid crystal platform for chip-level thermal stabilization.
+        Previously, I worked in the Complex Fluids Group, exploring microfluidics for lithium
+        extraction and direct-to-chip cooling.
       </p>
       <p>
-        I previously studied lithium extraction and direct chip cooling in the{" "}
-        <a href="/research/#microchannels">Complex Fluids Group</a>.
+        While my research interests lie in materials and their nanoscale properties, and more
+        broadly speaking, thermal engineering, I have a particular affinity for mechanical design,
+        stemming from my background as an artist. Outside of research, I love designing and building
+        things, both independently and collaboratively, especially projects that allow me to
+        exercise my technical and creative instincts.
       </p>
       <p>
-        You can read about <a href="/research/">my research</a> or <a href="/cv/">view my CV</a>.
+        I invite you to explore my engineering portfolio, where I have documented a selection of my
+        academic, professional, and personal projects.
       </p>
-      <p class="contact">Email me at {contact}.</p>
+      <p class="contact hidden print:block">Email me at {contact}.</p>
     </div>
-  </section>
-  <section
-    class="feature grid items-center border-t border-rule"
-    aria-labelledby="mechanical-design"
-  >
-    <div class="prose">
-      <h2 id="mechanical-design">Mechanical design</h2>
-      <p>
-        My background in art shapes how I approach mechanical design. I use models and prototypes to
-        test how a design works.
-      </p>
-      <p>
-        I started building a <a href="/projects/hexapod/">six-legged robot</a> one summer. The
-        Princeton Robotics Club later funded a second version.
-      </p>
-      <a class="inline-block" href="/projects/">
-        View all projects <span aria-hidden="true">→</span>
-      </a>
-    </div>
-    <figure>
-      <a href="/projects/crabbot/">
-        <Image
-          src={crabBot}
-          widths={[320, 480, 640, 900]}
-          width={320}
-          sizes="(max-width: 660px) 90vw, 320px"
-          alt="CrabBot v8 with blue leg linkages and a small orange crab on the front"
-          loading="lazy"
-        />
-      </a>
-      <figcaption>One motor drives all of CrabBot’s legs.</figcaption>
-    </figure>
   </section>
 </Page>

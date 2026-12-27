@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import ImageViewer from "../../components/ImageViewer.astro";
+import { otherProjects } from "../../data/other-projects";
 import Page from "../../layouts/Page.astro";
 import { projects } from "../../data/site";
 const work = await projects();
@@ -27,15 +29,34 @@ const work = await projects();
       </li>
     ))}
   </ul>
-  <section class="prose mt-12 border-t border-rule pt-8" aria-labelledby="other-projects">
+  <section class="mt-12 border-t border-rule pt-8" aria-labelledby="other-projects">
     <h2 id="other-projects">Other projects</h2>
-    <p>
-      I designed a robotic arm and a gripper mechanism in Fusion 360. I also built a
-      Denavit–Hartenberg kinematics simulator in Python to visualize a robot’s reach.
-    </p>
-    <p>
-      I used Python and OpenCV to build a 6–7 speed contest game and a basketball shooting form
-      assistant.
-    </p>
+    <div class="mt-7 grid gap-x-9 gap-y-10 sm:grid-cols-6">
+      {otherProjects.map(({ src, title, alt, details }, index) => (
+        <figure class={index < 3 ? "sm:col-span-2" : "sm:col-span-3"}>
+          <ImageViewer
+            src={src}
+            alt={alt}
+            title={title}
+            details={details}
+            index={index}
+            count={otherProjects.length}
+          >
+            <Image
+              src={src}
+              alt={alt}
+              widths={[320, 480].filter((w) => w < src.width).concat(src.width)}
+              sizes="(max-width:639px) 90vw, 414px"
+              class="mx-auto h-52 w-full object-contain"
+              loading="lazy"
+            />
+          </ImageViewer>
+          <figcaption class="mt-4 text-[0.95rem]">
+            <h3 class="text-lg font-medium text-balance text-[#101a24]">{title}</h3>
+            <p>{details}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   </section>
 </Page>

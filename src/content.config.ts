@@ -9,11 +9,20 @@ const projects = defineCollection({
       title: z.string(),
       description: z.string(),
       order: z.number(),
+      subtitle: z.string(),
       introduction: z.string(),
       cover: image(),
       alt: z.string(),
+      coverCaption: z.string(),
       figures: z
-        .array(z.object({ src: image(), alt: z.string(), caption: z.string() }))
+        .array(
+          z.object({
+            src: image(),
+            alt: z.string(),
+            caption: z.string(),
+            wide: z.boolean().optional(),
+          }),
+        )
         .default([]),
     }),
 });

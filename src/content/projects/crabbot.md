@@ -2,9 +2,11 @@
 title: "CrabBot"
 description: "Our single-motor robot walked about 11.25 m in 60 seconds."
 order: 3
-introduction: "I led the mechanical design of CrabBot for MAE 322 at Princeton. Powered by a single motor, CrabBot v8 weighed 11 oz and walked about 11.25 m in 60 seconds."
+subtitle: "Competitive robot for the Mechanical Design course (MAE 322)"
+introduction: "Inspired by extraterrestrial exploration, my team was tasked with designing a legged robot to maximize distance traveled within 60 seconds using a single motor, while targeting a 12-inch cubic envelope, a mass under 2 kg, and a budget under $450."
 cover: "../../../assets/img/crabbot-v8.jpg"
 alt: "CrabBot v8 with blue leg linkages, a central motor and a small orange crab on the front"
+coverCaption: "Final CrabBot v8"
 figures:
   - src: ../../../assets/img/crabbot-v1.png
     alt: Gray CAD model showing the enclosed chassis and short legs
@@ -15,20 +17,22 @@ figures:
   - src: ../../../assets/img/crabbot-prototype.jpg
     alt: The blue v2 prototype standing on a lab bench
     caption: The physical prototype of CrabBot v2.
+    wide: true
 ---
 
 ## Design
 
-Our Mechanical Design competition took inspiration from planetary exploration. The goal was to build a legged robot that could travel as far as possible in one minute. We aimed to fit the robot inside a 12-inch cube, keep its mass under 2 kg and spend less than $450.
+Through functional decomposition, morphological charts, and weighted decision matrices, we conceptualized a crab-inspired robot. I led the mechanical design in Fusion 360 and derived first-principles dynamics models incorporating motor torque–speed characteristics, linkage geometry, power transmission, and frictional interactions to identify key parameters governing locomotion performance.
 
-We used morphological charts to explore combinations of leg and drive mechanisms. We compared the designs with weighted decision matrices and chose a crab-inspired design.
+These models helped us decide to replace the gear train with a crank that drove the Jansen linkages directly.
 
-I designed the assembly in Fusion 360 and modeled how far the robot could walk. My first-principles model accounted for the motor’s torque–speed curve, linkage geometry, power transmission and friction. It helped us decide to replace the gear train with a crank that drove the Jansen linkages directly.
+## Compared to our initial design
 
-## Results
+- **29.65% reduction in mass** (final weight = 11 oz)
+- **50% reduction in chassis components**
+- **33.34% increase in stride length**
+- **34% increase in predicted travel distance** (8.19 to 11 m)
 
-Compared with our first design, the final robot had **29.65% less mass**, **50% fewer chassis components** and a **33.34% longer stride**.
-
-Over 60 seconds, my model predicted **8.19 m** for the original design and **11 m** for the final design, a **34% increase**. In the timed test, CrabBot v8 walked **about 11.25 m**.
+In the timed test, CrabBot v8 traveled **about 11.25 m in 60 seconds**.
 
 ## Earlier designs

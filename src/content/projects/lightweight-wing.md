@@ -14,9 +14,9 @@ figures:
     caption: Experimental load–deflection measurements.
 ---
 
-Using PTC Creo, we optimized the aluminum beam, bulkheads, skin, and riveted connections through stress, displacement, buckling, and sensitivity analyses. We fabricated the components using CNC machining, waterjet cutting, and 3D printing.
+Using PTC Creo, we optimized the aluminum beam, the shape and number of bulkheads, the skin and the riveted connections through stress, displacement, buckling, and sensitivity analyses. We fabricated the components using CNC machining, waterjet cutting, and 3D printing.
 
-The finished wing weighed **1.76 lb**. In testing, it supported a load of $F_{\mathrm{test}} = 355\,\mathrm{lbf}$, about **3.7 times** the required load.
+The finished wing weighed **1.76 lb**. In testing, it supported a maximum load of $F_{\mathrm{test}} = 355\,\mathrm{lbf}$, about **3.7 times** the required load.
 
 $$
 \frac{F_{\mathrm{test}}}{F_{\mathrm{required}}}

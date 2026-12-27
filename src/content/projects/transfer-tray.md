@@ -11,6 +11,6 @@ figures:
     caption: Structural analysis of the redesigned tray.
 ---
 
-I redesigned the transfer mechanism in SOLIDWORKS, specified geometric tolerances and checked the structure using finite element analysis. The design was approved for production.
+I redesigned the transfer mechanism in SOLIDWORKS using design for manufacture and assembly (DFMA) principles. I used geometric dimensioning and tolerancing (GD&T) on the drawings and checked the structure with finite element analysis. The design was approved for production.
 
-Compared with the previous design, the tray achieved a **57.20% reduction in weight**, **22.22% fewer unique parts**, and **65.10% less hardware**, while meeting the application's structural requirements.
+Compared with the previous design, the tray achieved a **57.20% reduction in weight**, **22.22% fewer unique parts**, and **65.10% fewer pieces of hardware**, while meeting the application's structural requirements.

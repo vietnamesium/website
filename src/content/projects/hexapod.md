@@ -14,6 +14,6 @@ figures:
     caption: Exploring gait behavior in Gazebo.
 ---
 
-I developed the assembly in Fusion 360 and introduced gait simulation in Gazebo. For the club-funded iteration, I reduced the weight of the 3D-printed body while maintaining its structural integrity, and redesigned the feet for tactile sensors and rubber tips.
+I developed the assembly in Fusion 360 and introduced gait simulation in Gazebo. For the club-funded iteration, I made the 3D-printed body lighter while preserving its structural integrity. I redesigned the feet to accommodate tactile sensors for contact and slip detection and rubber tips for traction.
 
-We planned to use tactile sensors to detect contact and slipping. Autonomous navigation with LiDAR remains a future goal.
+Autonomous navigation with LiDAR remains a future goal.

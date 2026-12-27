@@ -31,11 +31,15 @@ const { Content } = await render(entry);
       loading="lazy"
     />
     <Content />
-    {figures.map(({ src, alt, caption }) => (
-      <figure>
-        <Image src={src} alt={alt} loading="lazy" />
-        <figcaption>{caption}</figcaption>
-      </figure>
-    ))}
+    {figures.length > 0 && (
+      <div class:list={{ "project-gallery": figures.length > 2 }}>
+        {figures.map(({ src, alt, caption }) => (
+          <figure>
+            <Image src={src} alt={alt} loading="lazy" />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
   </article>
 </Page>

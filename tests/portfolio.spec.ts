@@ -156,12 +156,18 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
     await page.getByRole("button", { name: "Previous image" }).click();
     await expect(viewer).toHaveAccessibleName("Basketball shooting form assistant");
     await page.keyboard.press("Escape");
-    await page.getByRole("link", { name: /Hexapod/ }).click();
+    const hexapod = page.getByRole("link", { name: /Hexapod/ });
+    await expect(hexapod.locator("img")).toHaveAttribute("src", /hexapod-v1\./);
+    await hexapod.click();
     await expect(page).toHaveURL(/\/projects\/hexapod\/$/);
     await expect(page.locator(".project")).toContainText("self-directed summer project");
     await expect(page.locator(".project figure")).toHaveCount(6);
+    await expect(page.locator(".project-cover figcaption")).toHaveText(
+      "Hexapod v1 physical prototype",
+    );
     await expect(page.locator(".project figcaption")).toContainText([
       "Hexapod v1 physical prototype",
+      "Hexapod v2 CAD model",
       "Hexapod joint visualization in RViz",
       "Gazebo gait simulations",
     ]);
@@ -277,7 +283,20 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
           await expect(entry).toContainText(abstract);
         }
       }
+      if (path === "/research/") {
+        const thesis = page.locator('section[aria-labelledby="thermal-stabilization"] .prose p');
+        await expect(thesis).toHaveCount(1);
+        await expect(thesis).toContainText("attenuate local heat fluxes");
+        await expect(thesis).toContainText("an array of liquid crystal pixels");
+      }
       if (path === "/cv/") {
+        const pdf = page.locator("main h1").getByRole("link", { name: "CV" });
+        await expect(pdf).toHaveAttribute("href", "/cv/resume_minhthanhnguyen.pdf");
+        await expect(pdf).toHaveAttribute("type", "application/pdf");
+        await expect(page.getByText("Currently training", { exact: true })).toHaveCSS(
+          "text-decoration-line",
+          "underline",
+        );
         const text = await page.locator("main").innerText();
         for (const section of Object.keys(cv.sections)) expect(text).toContain(section);
         for (const item of cv.sections.Experience) expect(text).toContain(item.company);
@@ -287,6 +306,7 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
         }
       }
       if (path === "/research/" || path === "/cv/") {
+        await expect(page.locator('a[href*="graetz"]')).toHaveCount(0);
         for (const { id, title, advisors, pdf } of cv.sections.Research) {
           const heading = page.getByRole("heading", { name: title, exact: true });
           await expect(heading).toBeVisible();

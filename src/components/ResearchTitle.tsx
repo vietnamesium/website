@@ -1,4 +1,4 @@
-export default function ResearchTitle({ title, pdf }: { title: string; pdf?: string }) {
+export default function ResearchTitle({ title, pdf }: { title: string; pdf?: string | null }) {
   if (!pdf) return title;
 
   return (

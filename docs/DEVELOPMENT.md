@@ -16,6 +16,7 @@ Use Node.js 24 and the pnpm version in `package.json`. Install pnpm directly. Do
 | Original images | `assets/img/` |
 | Browser and home screen icons | `assets/img/cube-64.png` and `assets/img/cube-180.png` use transparent backgrounds. |
 | Public research PDFs | `assets/public/research/` |
+| CV heading and public résumé | `src/pages/cv.astro` links to `assets/public/cv/resume_minhthanhnguyen.pdf`. Remove the phone number and mask the email in the LaTeX source before compiling. |
 | Coursework titles, course information and abstracts | `src/data/coursework.ts` |
 | Coursework PDFs | `assets/public/coursework/<id>.pdf` |
 | Art order, titles, dimensions, dates and alt text | `src/data/art.ts` |

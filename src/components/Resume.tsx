@@ -10,7 +10,12 @@ function Details({ items }: { items: { name: string; keywords: string; training?
         <div key={name}>
           <dt className="font-semibold">{name}</dt>
           <dd>{keywords}</dd>
-          {training && <dd>Currently training in {training}.</dd>}
+          {training && (
+            <dd>
+              <span className="underline underline-offset-2">Currently training</span> in {training}
+              .
+            </dd>
+          )}
         </div>
       ))}
     </dl>

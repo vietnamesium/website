@@ -13,7 +13,7 @@ test("The homepage is readable without images or executable scripts", async ({ p
   await page.goto("/");
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toHaveText(cv.name);
-  await expect(title).toHaveCSS("font-weight", "400");
+  await expect(title).toHaveCSS("font-weight", "300");
   await expect(title.locator("b,strong")).toHaveCount(0);
   await expect(page.locator(".bio p").first()).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveText([

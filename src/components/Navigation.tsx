@@ -31,7 +31,7 @@ export default function Navigation({ path, projects }: Props) {
       </button>
       <aside popover="auto" id="sidebar" aria-label="Site menu">
         <div className="flex items-center justify-between border-b border-rule pb-4">
-          <a className="text-lg tracking-tight" href="/">
+          <a className="text-lg font-light tracking-tight" href="/">
             {name}
           </a>
           <button

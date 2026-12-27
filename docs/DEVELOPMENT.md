@@ -38,7 +38,7 @@ Astro builds static documents. Vite uses Rolldown, Tailwind supplies styles and 
 
 Write concise first-person prose. Keep measured results, predictions and unfinished work distinct. Use the obfuscated contact from `src/data/site.ts`. Keep plain email addresses, phone numbers, credentials and private documents out of source and output.
 
-To link a research write-up, put the public PDF in `assets/public/research/` and set the matching entry’s `pdf` in `src/data/cv.json` to `/research/filename.pdf`. Research and CV share the link. Omit `pdf` until the write-up is available.
+Put public research PDFs in `assets/public/research/`. For a link on Research alone, set `pdf="/research/filename.pdf"` on its `ResearchEntry` in `src/pages/research.astro`. For a link on both Research and CV, set `pdf` on the matching entry in `src/data/cv.json`.
 
 Copy a project Markdown file to add a project. Its filename sets the URL. Set a unique order. Use the short description on the index and keep the full write-up and images on the detail page. The viewer shows the cover first, followed by figures in page order. Give every image a caption and alt text. Set `wide: true` for figures that need both columns. The index, sidebar and sitemap use the collection. Add the matching GitHub Pages route as described in [operations](OPERATIONS.md).
 

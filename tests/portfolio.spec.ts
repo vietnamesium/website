@@ -321,12 +321,14 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
         }
       }
       if (path === "/research/" || path === "/cv/") {
-        await expect(page.locator('a[href*="graetz"]')).toHaveCount(0);
         for (const { id, title, advisors, pdf } of cv.sections.Research) {
           const heading = page.getByRole("heading", { name: title, exact: true });
           await expect(heading).toBeVisible();
           const link = heading.getByRole("link");
-          if (pdf) await expect(link).toHaveAttribute("href", pdf);
+          if (id === "microchannels" && path === "/research/") {
+            await expect(link).toHaveAttribute("href", "/research/graetz-microchannels.pdf");
+            await expect(link).toHaveAttribute("type", "application/pdf");
+          } else if (pdf) await expect(link).toHaveAttribute("href", pdf);
           else await expect(link).toHaveCount(0);
           if (path === "/research/") {
             await expect(heading).toHaveAttribute("id", id);

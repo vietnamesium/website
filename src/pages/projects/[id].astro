@@ -1,0 +1,41 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Page from "../../layouts/Page.astro";
+export async function getStaticPaths() {
+  return (await getCollection("projects")).map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+interface Props {
+  entry: CollectionEntry<"projects">;
+}
+const { entry } = Astro.props;
+const { title, description, cover, alt, introduction, figures } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Page title={title} description={description} image={cover} narrow>
+  <a href="/projects/" class="back-link">
+    <span aria-hidden="true">←</span> All projects
+  </a>
+  <h1>{title}</h1>
+  <article class="prose project">
+    <p>{introduction}</p>
+    <Image
+      src={cover}
+      alt={alt}
+      sizes="(max-width:768px) 90vw, 700px"
+      widths={[420, 700, 1000].filter((w) => w < cover.width).concat(cover.width)}
+      loading="lazy"
+    />
+    <Content />
+    {figures.map(({ src, alt, caption }) => (
+      <figure>
+        <Image src={src} alt={alt} loading="lazy" />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))}
+  </article>
+</Page>

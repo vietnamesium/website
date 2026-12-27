@@ -1,11 +1,6 @@
 {
-  "compilerOptions": {
-    "target": "ES2023",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true
-  },
-  "include": ["ci/**/*.ts"]
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "ci/**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react" }
 }

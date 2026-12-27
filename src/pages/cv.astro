@@ -1,0 +1,10 @@
+---
+import Page from "../layouts/Page.astro";
+import Resume from "../components/Resume";
+import cv from "../data/cv.json";
+---
+
+<Page title="CV" description={cv.summary} narrow>
+  <h1>CV</h1>
+  <Resume />
+</Page>

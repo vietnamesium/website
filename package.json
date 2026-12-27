@@ -1,26 +1,41 @@
 {
+  "name": "minh-website",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "ci:generate": "hollywood generate",
-    "ci:check": "hollywood check --generated",
-    "typecheck": "tsc --noEmit",
-    "lint:prettier": "prettier _config.yml _data _pages _projects ci/*.ts README.md package.json tsconfig.json --check",
-    "lint:style-contract": "node test/style_contract.js",
-    "build": "bundle exec jekyll build",
-    "test": "bundle exec ruby ci/check-site.rb"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "playwright test --config tests/playwright.config.ts",
+    "measure": "node tests/measure.mjs",
+    "format": "oxfmt --write src tests ci astro.config.mjs package.json tsconfig.json",
+    "lint": "oxlint src tests ci astro.config.mjs",
+    "ci:generate": "hollywood generate"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/react": "7.1.11",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.3",
+    "oxc-transform-react": "0.156.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rehype-katex": "7.0.1",
+    "remark-math": "6.0.0",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5"
   },
   "devDependencies": {
     "@dedalus-labs/hollywood": "0.0.6",
-    "@playwright/test": "^1.56.1",
-    "@shopify/prettier-plugin-liquid": "^1.11.1",
-    "@types/node": "26.6.11",
-    "pixelmatch": "^7.1.0",
-    "pngjs": "^7.0.0",
-    "prettier": "^3.9.9",
-    "typescript": "7.0.2"
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0"
   },
-  "name": "minh-website",
-  "private": true,
-  "overrides": {
-    "zod": "4.6.6"
-  }
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "packageManager": "pnpm@11.25.0"
 }

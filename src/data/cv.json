@@ -1,0 +1,100 @@
+{
+  "name": "Minh Thanh Nguyen",
+  "label": "Mechanical engineering at Princeton University",
+  "location": "Princeton, NJ",
+  "summary": "Mechanical engineering student working on thermal engineering, materials, and mechanical design.",
+  "sections": {
+    "Education": [
+      {
+        "institution": "Princeton University",
+        "area": "Mechanical Engineering with a minor in Materials Science & Engineering",
+        "studyType": "B.S.E.",
+        "highlights": [
+          "I expect to graduate in May 2027.",
+          "Coursework includes phase transformations, nanoscale energy transport, solid-state electronic devices, micro-nanofabrication, mechanical design, modern control systems, and energy conversion."
+        ],
+        "period": "September 2023 to May 2027"
+      }
+    ],
+    "Research": [
+      {
+        "label": "Senior thesis researcher at Sood Lab, Princeton University",
+        "details": "I am developing a platform to stabilize temperature with a liquid crystal thermal switch under the supervision of Professor Aditya Sood.",
+        "period": "September 2026 to May 2027"
+      },
+      {
+        "label": "Independent research at Complex Fluids Group, Princeton University",
+        "details": "I derived a Graetz model and implemented a Crank–Nicolson solver to study thermal resistance in microchannels. Professor Howard Stone and Nan Hu advised the project.",
+        "period": "January 2026 to May 2026"
+      },
+      {
+        "label": "OURSIP summer research intern at Complex Fluids Group, Princeton University",
+        "details": "I studied pervaporation-driven crystal nucleation in microfluidics, fabricated PDMS chips and analyzed fluorescence microscopy images. Professor Howard Stone and Fernando Temprano-Coleto advised the project.",
+        "period": "June 2024 to August 2024"
+      }
+    ],
+    "Experience": [
+      {
+        "company": "Yaskawa America, Inc. — Drives & Motion Division",
+        "position": "Mechanical engineering intern",
+        "location": "Franklin, WI",
+        "highlights": [
+          "Designed and structurally validated a transfer tray for 507-lb power cells. The design reduced weight by 57.20%, unique parts by 22.22%, and hardware count by 65.10%.",
+          "Produced manufacturing drawings with weld callouts and maintained engineering data in SAP.",
+          "Corrected mate, hardware, and configuration errors across three drive assemblies and updated cable-management drawings."
+        ],
+        "period": "May 2026 to August 2026"
+      }
+    ],
+    "Leadership": [
+      {
+        "label": "Co-President at MAE Undergraduate Council",
+        "details": "Lead academic and community initiatives, including planning for Princeton's inaugural CAD-a-thon.",
+        "period": "September 2026 to present"
+      },
+      {
+        "label": "Officer at Princeton Materials Research Society",
+        "details": "Organize professor seminars, field trips, and educational demonstrations.",
+        "period": "September 2026 to present"
+      },
+      {
+        "label": "House Manager and Officer at Colonial Club",
+        "details": "Coordinate programming, member events, and house renovations.",
+        "period": "March 2025 to present"
+      },
+      {
+        "label": "Hexapod project lead and club admin at Princeton Robotics Club",
+        "details": "Secured funding and led mechanical, electrical, and software development of an 18-DOF robot.",
+        "period": "September 2025 to May 2026"
+      },
+      {
+        "label": "Course assistant, grader and tutor at Princeton University",
+        "details": "Tutored and graded multivariable calculus and linear algebra.",
+        "period": "February 2025 to December 2025"
+      },
+      {
+        "label": "Engineering Interactor at Princeton Engineering",
+        "details": "Advised and oriented 13 prospective first-year engineering students.",
+        "period": "September 2025 to May 2026"
+      }
+    ],
+    "Skills": [
+      {
+        "name": "Design",
+        "keywords": "SOLIDWORKS, Fusion 360, Creo, Onshape, DFMA, GD&T"
+      },
+      {
+        "name": "Analysis and computing",
+        "keywords": "Finite element analysis, Python, MATLAB, COMSOL, LabVIEW, Simulink"
+      },
+      {
+        "name": "Fabrication",
+        "keywords": "CNC machining, manual lathe and mill, 3D printing, laser cutting, soft lithography"
+      },
+      {
+        "name": "Characterization training",
+        "keywords": "XRD, SEM, AFM, TDTR, TEM (in training)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+---
+import Navigation from "../components/Navigation";
+import Footer from "../components/Footer";
+import { name, projects } from "../data/site";
+import portrait from "../../assets/img/minh.jpg";
+import { getImage } from "astro:assets";
+import "../styles/site.css";
+interface Props {
+  title?: string;
+  description: string;
+  image?: ImageMetadata;
+  narrow?: boolean;
+}
+const { title, description, image = portrait, narrow = false } = Astro.props;
+const pageTitle = title ? title + " | " + name : name;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const socialImage = await getImage({
+  src: image,
+  format: "jpeg",
+  width: Math.min(image.width, 1000),
+});
+const links = (await projects()).map(({ title, href }) => ({ title, href }));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="author" content={name} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(socialImage.src, Astro.site)} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%23183046'/%3E%3Cpath d='M13 49V15L32 40 51 15V49' stroke='white' fill='none' stroke-width='5'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Navigation path={path} projects={links} />
+    <main id="main" class:list={["frame", { narrow }]}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

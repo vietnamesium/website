@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import Page from "../../layouts/Page.astro";
+import { projects } from "../../data/site";
+const work = await projects();
+---
+
+<Page
+  title="Projects"
+  description="Mechanical design, robotics and simulation projects by Minh Thanh Nguyen."
+>
+  <h1>Projects</h1>
+  <ul class="gallery grid grid-cols-1 gap-x-9 gap-y-10 sm:grid-cols-2">
+    {work.map(({ title, description, cover, href }) => (
+      <li>
+        <a href={href} class="block">
+          <Image
+            src={cover}
+            alt=""
+            widths={[320, 480, 720, 900].filter((w) => w <= cover.width).concat(cover.width)}
+            sizes="(max-width:639px) 90vw, 420px"
+            class="w-full object-contain"
+          />
+          <h2 class="mt-4">{title}</h2>
+          <p class="mt-1 text-muted">{description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Page>

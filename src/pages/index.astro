@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import Page from "../layouts/Page.astro";
+import { name, contact, profiles } from "../data/site";
+import portrait from "../../assets/img/minh.jpg";
+import robot from "../../assets/img/hexapod.jpg";
+const person = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name,
+  url: Astro.site,
+  affiliation: { "@type": "CollegeOrUniversity", name: "Princeton University" },
+  sameAs: profiles.map((profile) => profile.href),
+});
+---
+
+<Page description="Minh Thanh Nguyen studies mechanical engineering and materials science at Princeton University. His work includes thermal engineering and robotics.">
+  <script is:inline type="application/ld+json" set:html={person} />
+  <section aria-labelledby="name" class="intro">
+    <div class="identity">
+      <h1 id="name">{name}</h1>
+      <p class="text-muted">Princeton University</p>
+    </div>
+    <Image
+      src={portrait}
+      alt={name}
+      widths={[144, 216, 432, 648]}
+      sizes="(max-width: 660px) 24vw, 216px"
+      width={216}
+      loading="eager"
+      decoding="async"
+      class="portrait"
+    />
+    <div class="bio prose">
+      <p>
+        I’m a senior in mechanical engineering with a minor in materials science and engineering.
+        For my thesis in the <a href="/research/#thermal-stabilization">Sood Lab</a>, I’m building a
+        liquid crystal platform to help stabilize chip temperatures.
+      </p>
+      <p>
+        I previously studied lithium extraction and direct chip cooling in the{" "}
+        <a href="/research/#microchannels">Complex Fluids Group</a>.
+      </p>
+      <p>
+        You can read about <a href="/research/">my research</a> or <a href="/cv/">view my CV</a>.
+      </p>
+      <p class="contact">Email me at {contact}.</p>
+    </div>
+  </section>
+  <section
+    class="feature grid items-center border-t border-rule"
+    aria-labelledby="mechanical-design"
+  >
+    <div class="prose">
+      <h2 id="mechanical-design">Mechanical design</h2>
+      <p>
+        My background in art shapes how I approach mechanical design. I use models and prototypes to
+        test how a design works.
+      </p>
+      <p>
+        I started building a <a href="/projects/hexapod/">six-legged robot</a> one summer. The
+        Princeton Robotics Club later funded a second version.
+      </p>
+      <a class="inline-block" href="/projects/">
+        View all projects <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <figure>
+      <a href="/projects/hexapod/">
+        <Image
+          src={robot}
+          widths={[320, 480, 640, 900]}
+          width={320}
+          sizes="(max-width: 660px) 90vw, 320px"
+          alt="My six-legged robot with articulated legs"
+          loading="lazy"
+        />
+      </a>
+      <figcaption>The hexapod has 18 degrees of freedom.</figcaption>
+    </figure>
+  </section>
+</Page>

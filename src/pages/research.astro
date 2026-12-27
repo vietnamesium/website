@@ -1,0 +1,42 @@
+---
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="Research"
+  description="Research on thermal engineering, materials and microfluidics at Princeton University."
+  narrow
+>
+  <h1>Research</h1>
+  <article class="prose">
+    <h2 id="thermal-stabilization">Liquid crystal thermal stabilization</h2>
+    <p>
+      For my senior thesis in the Sood Lab, I’m developing a platform to study how a liquid crystal
+      thermal switch can stabilize chip temperatures. Professor Aditya Sood advises the project,
+      which runs from September 2026 to May 2027.
+    </p>
+    <h2 id="microchannels">Heat transfer in microchannels</h2>
+    <p>
+      From January to May 2026, I worked with Professor Howard Stone and Nan Hu in the Complex
+      Fluids Group. I studied how thermal resistance changes with the Péclet number in a narrow
+      channel whose walls have different thermal boundary conditions.
+    </p>
+    <p>
+      I derived a reduced Graetz model from the advection–diffusion equation and used a
+      Crank–Nicolson solver to calculate the temperature field and heated-wall resistance. At high
+      Péclet numbers, the simulations gave a scaling exponent of <strong>−0.343</strong>, close to
+      the theoretical value of <strong>−1/3</strong>.
+    </p>
+    <h2 id="crystal-nucleation">Crystal nucleation in microfluidics</h2>
+    <p>
+      During an OURSIP project in summer 2024, I studied how crystals form as liquid leaves a
+      microfluidic device through a permeable membrane. Professor Howard Stone and Fernando
+      Temprano-Coleto advised the project.
+    </p>
+    <p>
+      I designed silicon wafer molds, fabricated PDMS chips using soft lithography and analyzed
+      fluorescence microscopy images in MATLAB. I also redesigned an airflow meter to control each
+      inlet independently and reduce a potential source of measurement error.
+    </p>
+  </article>
+</Page>

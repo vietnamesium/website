@@ -7,15 +7,13 @@ importance: 1
 related_publications: false
 ---
 
+I led mechanical design for the Princeton Robotics Club’s hexapod. I started the robot as a summer project before the club funded its development. A Raspberry Pi and a radio controller operate its 18 degrees of freedom.
+
 {% include figure.liquid path="assets/img/hexapod.jpg" class="img-fluid rounded" alt="Hexapod" %}
-
-**Mechanical design lead · Princeton Robotics Club**
-
-What began as a self-directed summer project grew into a funded Robotics Club initiative: an 18-degree-of-freedom hexapod operated by a Raspberry Pi and an RF controller.
 
 I developed the assembly in Fusion 360 and introduced gait simulation in Gazebo. For the club-funded iteration, I reduced the weight of the 3D-printed body while maintaining its structural integrity, and redesigned the feet for tactile sensors and rubber tips.
 
-The tactile sensors were intended for contact and slip detection; LiDAR-based autonomous navigation remains a future development direction.
+We planned to use tactile sensors to detect contact and slipping. Autonomous navigation with LiDAR remains a future goal.
 
 {% include figure.liquid path="assets/img/hexapod-cad.jpg" class="img-fluid rounded" alt="Hexapod mechanical design in CAD" caption="The second iteration of the mechanical assembly." %}
 

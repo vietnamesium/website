@@ -9,28 +9,16 @@ nav_order: 1
 
 ## Liquid crystal thermal stabilization
 
-**Senior thesis · Sood Lab · September 2026–May 2027 (in progress)**
-
-Advisor: Professor Aditya Sood
-
-I am developing a liquid crystal platform for chip-level thermal stabilization, with an active thermal stabilization system for a liquid crystal thermal switch.
+For my senior thesis in the Sood Lab, I’m developing a platform to study how a liquid crystal thermal switch can stabilize chip temperatures. Professor Aditya Sood advises the project, which runs from September 2026 to May 2027.
 
 ## Heat transfer in microchannels
 
-**Independent research · Complex Fluids Group · January–May 2026**
+From January to May 2026, I worked with Professor Howard Stone and Nan Hu in the Complex Fluids Group. I studied how thermal resistance changes with the Péclet number in a narrow channel whose walls have different thermal boundary conditions.
 
-Advisors: Professor Howard Stone and Nan Hu
-
-I developed a reduced Graetz-based heat-transfer model for a high-aspect-ratio microchannel with asymmetric thermal boundary conditions, studying how thermal resistance depends on the Péclet number.
-
-Starting from the advection–diffusion equation, I derived a nondimensional model and implemented a Crank–Nicolson finite-difference solver for temperature fields and heated-wall thermal resistance. Numerical simulations gave a high-Péclet scaling exponent of **−0.343**, consistent with the theoretical prediction of **−1/3**.
+I derived a reduced Graetz model from the advection–diffusion equation and used a Crank–Nicolson solver to calculate the temperature field and heated-wall resistance. At high Péclet numbers, the simulations gave a scaling exponent of **−0.343**, close to the theoretical value of **−1/3**.
 
 ## Crystal nucleation in microfluidics
 
-**OURSIP summer research · Complex Fluids Group · June–August 2024**
+During an OURSIP project in summer 2024, I studied how crystals form as liquid leaves a microfluidic device through a permeable membrane. Professor Howard Stone and Fernando Temprano-Coleto advised the work.
 
-Advisors: Professor Howard Stone and Fernando Temprano-Coleto
-
-I explored pervaporation-driven crystal nucleation in microfluidic devices. I designed silicon wafer molds, fabricated PDMS chips using soft lithography, and analyzed fluorescence microscopy data in MATLAB.
-
-I also redesigned a moisture-absorbing airflow meter to support independently regulated air-supply channels, reducing potential measurement error.
+I designed silicon wafer molds, fabricated PDMS chips using soft lithography and analyzed fluorescence microscopy images in MATLAB. I also redesigned an airflow meter so we could adjust each inlet independently and reduce a potential source of measurement error.

@@ -10,7 +10,7 @@ Use Node.js 24 and the pnpm version in `package.json`. Install pnpm directly. Do
 | Project fields | `src/content.config.ts` |
 | Navigation, contact and profiles | `src/data/site.ts` |
 | CV and shared research titles, roles, labs, dates and advisors | `src/data/cv.json` |
-| Header, sidebar, footer and CV layout | `src/components/` |
+| Header, footer and CV layout | `src/components/` |
 | Metadata and page shell | `src/layouts/Page.astro` |
 | Tailwind and shared styles | `src/styles/site.css` |
 | Original images | `assets/img/` |
@@ -29,7 +29,7 @@ Use Node.js 24 and the pnpm version in `package.json`. Install pnpm directly. Do
 
 Astro builds static documents. Vite uses Rolldown, Tailwind supplies styles and the React 19 integration enables the Oxc React Compiler. The existing React components render to HTML at build time. The compiler applies to client components. No page currently hydrates React.
 
-- Put the complete text and links in HTML. Keep CSS inline. Self-host Quicksand through Fontsource and preload only the Latin variable font. Use system fonts as a fallback. Native links and the Popover API handle navigation.
+- Put the complete text and links in HTML. Keep CSS inline. Self-host Quicksand through Fontsource and preload only the Latin variable font. Use system fonts as a fallback. Keep the main navigation centered and use native links.
 - Keep JavaScript in the component and route that use it. Art and Projects use native popover buttons for navigation and a small Astro script for keyboard shortcuts and focus restoration. For interactive React components, use `client:visible` or `client:idle`. Keep a usable HTML fallback. Update the browser check for that route only and measure the change.
 - Use Astro’s `Image` component with dimensions, descriptive alt text and responsive widths. Defer offscreen images. Keep the portrait asynchronous.
 - Write inline LaTeX between single dollar signs. Put display equations between lines containing `$$`. The build converts both to native MathML. See [the wing calculation](../src/content/projects/lightweight-wing.md).
@@ -40,7 +40,7 @@ Write concise first-person prose. Keep measured results, predictions and unfinis
 
 Put public research PDFs in `assets/public/research/`. For a link on Research alone, set `pdf="/research/filename.pdf"` on its `ResearchEntry` in `src/pages/research.astro`. For a link on both Research and CV, set `pdf` on the matching entry in `src/data/cv.json`.
 
-Copy a project Markdown file to add a project. Its filename sets the URL. Set a unique order. Use the short description on the index and keep the full write-up and images on the detail page. The viewer shows the cover first, followed by figures in page order. Give every image a caption and alt text. Set `wide: true` for figures that need both columns. The index, sidebar and sitemap use the collection. Add the matching GitHub Pages route as described in [operations](OPERATIONS.md).
+Copy a project Markdown file to add a project. Its filename sets the URL. Set a unique order. Use the short description on the index and keep the full write-up and images on the detail page. The viewer shows the cover first, followed by figures in page order. Give every image a caption and alt text. Set `wide: true` for figures that need both columns. The index and sitemap use the collection. Add the matching GitHub Pages route as described in [operations](OPERATIONS.md).
 
 ```sh
 pnpm exec playwright install chromium

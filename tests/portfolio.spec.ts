@@ -82,19 +82,26 @@ test("Project arrow keys include the cover and return focus to the original imag
 test.describe("Static portfolio", { tag: "@smoke" }, () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
 
-  test("The mobile menu works with the keyboard and opens the wing calculation", async ({
-    page,
-  }) => {
+  test("Centered navigation leads to the wing calculation by keyboard", async ({ page }) => {
     await page.goto("/");
-    const opener = page.getByRole("button", { name: "Open site menu" });
-    const menu = page.getByRole("complementary", { name: "Site menu" });
-    await opener.press("Enter");
-    await expect(menu).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(menu).toBeHidden();
-    await opener.click();
-    await menu.getByRole("link", { name: "Lightweight wing" }).click();
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(page.locator("body > header :is(button, aside)")).toHaveCount(0);
+    const links = nav.getByRole("link");
+    for (const width of [1280, 320, 360]) {
+      await page.setViewportSize({ width, height: 800 });
+      const first = (await links.first().boundingBox())!;
+      const last = (await links.last().boundingBox())!;
+      expect(first.y).toBe(last.y);
+      expect(first.x).toBeGreaterThan(0);
+      expect(Math.abs(first.x - (width - last.x - last.width))).toBeLessThan(1);
+    }
+    await nav.getByRole("link", { name: "PROJECTS" }).press("Enter");
+    await page.getByRole("link", { name: /Lightweight wing/ }).press("Enter");
     await expect(page).toHaveURL(/\/projects\/lightweight-wing\/$/);
+    await expect(nav.getByRole("link", { name: "PROJECTS" })).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
     await expect(page.locator("math:not([display])")).toBeVisible();
     await expect(page.locator("math[display=block] mfrac")).toHaveCount(2);
     await expect(page.locator("math[display=block]")).toContainText("3.72");

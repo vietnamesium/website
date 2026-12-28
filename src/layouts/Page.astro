@@ -1,7 +1,7 @@
 ---
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
-import { name, projects } from "../data/site";
+import { name } from "../data/site";
 import portrait from "../../assets/img/minh.jpg";
 import { getImage } from "astro:assets";
 import "@fontsource-variable/quicksand/index.css";
@@ -22,7 +22,6 @@ const socialImage = await getImage({
   format: "jpeg",
   width: Math.min(image.width, 1000),
 });
-const links = (await projects()).map(({ title, href }) => ({ title, href }));
 ---
 
 <!doctype html>
@@ -47,7 +46,7 @@ const links = (await projects()).map(({ title, href }) => ({ title, href }));
     <meta name="twitter:card" content="summary" />
   </head>
   <body class="flex min-h-screen flex-col">
-    <Navigation path={path} projects={links} />
+    <Navigation path={path} />
     <main id="main" class:list={["frame", { narrow }]}>
       <slot />
     </main>

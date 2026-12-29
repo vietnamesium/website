@@ -11,6 +11,12 @@ import Page from "../layouts/Page.astro";
   image={artworks[0].src}
 >
   <h1>Art</h1>
+  <p class="mb-8 text-pretty italic">
+    For me, art and engineering go hand in hand. When I paint, I step back from the canvas to see
+    how the details fit together. I approach engineering problems much the same way. Painting also
+    reminds me to be grateful for the people who passed their traditions on to us, for the natural
+    world, and for our neighbors.
+  </p>
   <div class="art-grid grid grid-cols-1 gap-x-9 gap-y-10 sm:grid-cols-2">
     {artworks.map(({ src, title, details, alt }, index) => (
       <figure>

@@ -12,8 +12,9 @@ interface Props {
   description: string;
   image?: ImageMetadata;
   narrow?: boolean;
+  published?: Date;
 }
-const { title, description, image = portrait, narrow = false } = Astro.props;
+const { title, description, image = portrait, narrow = false, published } = Astro.props;
 const pageTitle = title ? title + " | " + name : name;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
@@ -39,7 +40,8 @@ const socialImage = await getImage({
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? "article" : "website"} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(socialImage.src, Astro.site)} />
     <meta property="og:url" content={canonical} />

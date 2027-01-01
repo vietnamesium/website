@@ -1,0 +1,21 @@
+---
+import PostByline from "../../components/PostByline.astro";
+import { blogPosts, name } from "../../data/site";
+import Page from "../../layouts/Page.astro";
+
+const posts = await blogPosts();
+---
+
+<Page title="Blog" description={`Blog posts by ${name}.`} narrow>
+  <h1>Blog</h1>
+  <div class="space-y-10">
+    {posts.map(({ title, date, href }) => (
+      <article class="blog-post">
+        <h2 class="prose mb-2">
+          <a href={href}>{title}</a>
+        </h2>
+        <PostByline date={date} />
+      </article>
+    ))}
+  </div>
+</Page>

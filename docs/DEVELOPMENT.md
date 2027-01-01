@@ -20,6 +20,7 @@ Use Node.js 24 and the pnpm version in `package.json`. Install pnpm directly. Do
 | Coursework titles, course information and abstracts | `src/data/coursework.ts` |
 | Coursework PDFs | `assets/public/coursework/<id>.pdf` |
 | Art order, titles, dimensions, dates and alt text | `src/data/art.ts` |
+| Blog titles, dates and post bodies | `src/content/blog/*.md` |
 | Expanded art and project images | `src/components/ImageViewer.astro` |
 | Original artwork images | `assets/img/art/` |
 | Browser checks and timing | `tests/` |
@@ -39,6 +40,8 @@ Astro builds static documents. Vite uses Rolldown, Tailwind supplies styles and 
 Write concise first-person prose. Keep measured results, predictions and unfinished work distinct. Use the obfuscated contact from `src/data/site.ts`. Keep plain email addresses, phone numbers, credentials and private documents out of source and output.
 
 Put public research PDFs in `assets/public/research/`. For a link on Research alone, set `pdf="/research/filename.pdf"` on its `ResearchEntry` in `src/pages/research.astro`. For a link on both Research and CV, set `pdf` on the matching entry in `src/data/cv.json`.
+
+Add a Markdown file in `src/content/blog/` with `title` and `date` (YYYY-MM-DD) in the front matter. An optional `introduction` appears directly below the title. Write the post below the closing `---`. Each `##` heading automatically gets a link in the table of contents. The filename sets the URL. The blog lists posts newest first and uses the author name from `src/data/site.ts`.
 
 Copy a project Markdown file to add a project. Its filename sets the URL. Set a unique order. Use the short description on the index and keep the full write-up and images on the detail page. The viewer shows the cover first, followed by figures in page order. Give every image a caption and alt text. Set `wide: true` for figures that need both columns. The index and sitemap use the collection. Add the matching GitHub Pages route as described in [operations](OPERATIONS.md).
 

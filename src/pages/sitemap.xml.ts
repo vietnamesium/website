@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
-import { projects, sections } from "../data/site";
+import { blogPosts, projects, sections } from "../data/site";
 
 export const GET: APIRoute = async ({ site }) => {
-  const urls = [...sections, ...(await projects())].map(
+  const urls = [...sections, ...(await projects()), ...(await blogPosts())].map(
     ({ href }) => "<url><loc>" + new URL(href, site) + "</loc></url>",
   );
   return new Response(

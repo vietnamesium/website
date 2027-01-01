@@ -1,0 +1,46 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import PostByline from "../../components/PostByline.astro";
+import { name } from "../../data/site";
+import Page from "../../layouts/Page.astro";
+
+export async function getStaticPaths() {
+  return (await getCollection("blog")).map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"blog">;
+}
+
+const { entry } = Astro.props;
+const { title, date, introduction } = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+
+<Page title={title} description={`${title} by ${name}.`} published={date} narrow>
+  <a href="/blog/" class="back-link"><span aria-hidden="true">←</span> All posts</a>
+  <article class="blog-post">
+    <header class="mb-7">
+      <h1 class="mb-4">{title}</h1>
+      {introduction && <p class="mb-4">{introduction}</p>}
+      <PostByline date={date} />
+    </header>
+    {sections.length > 0 && (
+      <nav aria-labelledby="post-contents" class="prose mb-9 border-b border-rule pb-7">
+        <p id="post-contents" class="text-xl tracking-tight">Table of contents</p>
+        <ol class="list-decimal space-y-1 pl-5 marker:text-muted">
+          {sections.map(({ slug, text }) => (
+            <li><a href={`#${slug}`}>{text}</a></li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <div class="prose post-body">
+      <Content />
+    </div>
+  </article>
+</Page>

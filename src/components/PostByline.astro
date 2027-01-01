@@ -1,0 +1,16 @@
+---
+import { name } from "../data/site";
+
+interface Props {
+  date: Date;
+}
+
+const { date } = Astro.props;
+const displayDate = date.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+---
+
+<p class="flex flex-col text-[0.95rem] text-muted sm:flex-row sm:gap-2">
+  <span>By <a href="/" rel="author" class="hover:underline">{name}</a></span>
+  <span class="hidden sm:inline" aria-hidden="true">·</span>
+  <time datetime={date.toISOString().slice(0, 10)}>{displayDate}</time>
+</p>

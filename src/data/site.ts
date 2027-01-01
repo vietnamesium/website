@@ -8,9 +8,17 @@ export const sections = [
   { label: "PROJECTS", href: "/projects/" },
   { label: "COURSEWORK", href: "/coursework/" },
   { label: "ART", href: "/art/" },
+  { label: "BLOG", href: "/blog/" },
   { label: "CV", href: "/cv/" },
 ];
 export const linkedIn = "https://www.linkedin.com/in/minhthanhxnguyen";
+
+export async function blogPosts() {
+  const entries = await getCollection("blog");
+  return entries
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+    .map(({ id, data }) => ({ ...data, href: `/blog/${id}/` }));
+}
 
 export async function projects() {
   const entries = await getCollection("projects");

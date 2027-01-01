@@ -83,6 +83,18 @@ main > h1 {
 .prose > h2:not(:first-child) {
   margin-top: 2.45rem;
 }
+.blog-post h2 {
+  font-weight: inherit;
+}
+@media screen {
+  /* Let fragment links scroll even when the post is still an outline. */
+  .post-body:has(> h2:target) {
+    min-height: 100svh;
+  }
+  .post-body > h2:target {
+    color: var(--color-link);
+  }
+}
 .prose a:not(:has(img)),
 a[type="application/pdf"],
 .back-link {
@@ -243,12 +255,15 @@ math[display="block"] {
     letter-spacing: 0.01em;
   }
   .top-links {
-    column-gap: 3.25vw;
+    column-gap: 2vw;
   }
 }
 @media (max-width: 350px) {
   header.frame {
     width: calc(100% - 1rem);
+  }
+  .top-links {
+    column-gap: 1.65vw;
   }
 }
 @media print {

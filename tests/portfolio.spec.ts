@@ -23,6 +23,7 @@ test("The homepage is readable without images or executable scripts", async ({ p
     "PROJECTS",
     "COURSEWORK",
     "ART",
+    "BLOG",
     "CV",
   ]);
   await expect(page.locator('script[type="application/ld+json"]')).not.toContainText("github.com");
@@ -105,6 +106,45 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
     await expect(page.locator("math:not([display])")).toBeVisible();
     await expect(page.locator("math[display=block] mfrac")).toHaveCount(2);
     await expect(page.locator("math[display=block]")).toContainText("3.72");
+  });
+
+  test("The blog links to a dated post and back without JavaScript", async ({ page }) => {
+    const title = "Converting Heat into Usable Electricity";
+    const blog = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "BLOG" });
+    await page.goto("/");
+    await blog.click();
+    await expect(blog).toHaveAttribute("aria-current", "page");
+    const post = page.getByRole("article").filter({ hasText: title });
+    await expect(post.locator('[rel="author"]')).toHaveText(cv.name);
+    await expect(post.locator("time")).toHaveText("January 1, 2027");
+    await post.getByRole("link", { name: title }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(blog).toHaveAttribute("aria-current", "location");
+    await expect(post.locator('[rel="author"]')).toHaveText(cv.name);
+    await expect(post.locator("time")).toHaveAttribute("datetime", "2027-01-01");
+    await expect(post.locator("h1 + p")).toContainText(
+      "Can we work against this direction and turn waste heat back into electricity?",
+    );
+    const sections = [
+      "Underlying Principles",
+      "The Thermoelectric Generator",
+      "Improving Efficiency",
+    ];
+    await expect(post.getByRole("heading", { level: 2 })).toHaveText(sections);
+    const contents = post.getByRole("navigation", { name: "Table of contents" });
+    await expect(contents.getByRole("link")).toHaveText(sections);
+    const target = post.locator("h2:target");
+    for (const name of sections) {
+      await contents.getByRole("link", { name }).click();
+      await expect(target).toHaveText(name);
+      await expect(target).toBeInViewport();
+      expect((await target.boundingBox())!.y).toBeLessThan(50);
+    }
+    await page.reload();
+    await expect(target).toHaveText("Improving Efficiency");
+    await expect(target).toBeInViewport();
+    await page.getByRole("link", { name: "All posts" }).click();
+    await expect(page).toHaveURL(/\/blog\/$/);
   });
 
   test("Art expands in place and loads the selected painting on demand", async ({ page }) => {
@@ -194,6 +234,8 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
         "/research/",
         "/coursework/",
         "/art/",
+        "/blog/",
+        "/blog/converting-waste-heat-to-usable-electricity/",
         "/projects/",
         "/projects/lightweight-wing/",
       ]),

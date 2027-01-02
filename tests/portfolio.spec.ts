@@ -109,7 +109,7 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
   });
 
   test("The blog links to a dated post and back without JavaScript", async ({ page }) => {
-    const title = "Converting Heat into Usable Electricity";
+    const title = "Converting Waste Heat into Usable Electricity";
     const blog = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "BLOG" });
     await page.goto("/");
     await blog.click();
@@ -124,6 +124,9 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
     await expect(post.locator("time")).toHaveAttribute("datetime", "2027-01-01");
     await expect(post.locator("h1 + p")).toContainText(
       "Can we work against this direction and turn waste heat back into electricity?",
+    );
+    await expect(post.locator("h1 + p + p")).toContainText(
+      "a boiler uses the heat to produce steam, the steam drives the turbine, and the turbine spins a generator.",
     );
     const sections = [
       "Underlying Principles",

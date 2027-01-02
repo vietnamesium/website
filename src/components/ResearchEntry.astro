@@ -5,16 +5,17 @@ import ResearchTitle from "./ResearchTitle";
 interface Props {
   id: string;
   pdf?: string;
+  video?: string;
 }
 
-const { id, pdf } = Astro.props;
+const { id, pdf, video } = Astro.props;
 const study = cv.sections.Research.find((entry) => entry.id === id);
 if (!study) throw new Error(`Missing research entry in cv.json for ${id}`);
 ---
 
 <section aria-labelledby={id}>
   <h2 id={id}>
-    <ResearchTitle title={study.title} pdf={pdf ?? study.pdf} />
+    <ResearchTitle title={study.title} pdf={pdf ?? study.pdf} video={video} />
   </h2>
   <div class="mt-2 text-[0.95rem] text-muted">
     <p>

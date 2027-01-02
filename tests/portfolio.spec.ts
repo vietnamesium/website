@@ -386,6 +386,12 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
           if (id === "microchannels" && path === "/research/") {
             await expect(link).toHaveAttribute("href", "/research/graetz-microchannels.pdf");
             await expect(link).toHaveAttribute("type", "application/pdf");
+          } else if (id === "crystal-nucleation" && path === "/research/") {
+            await expect(link).toHaveAttribute(
+              "href",
+              "https://mediacentral.princeton.edu/media/OURSIP+Intern+-+Minh+Thanh+Nguyen/1_x5jvlsrr",
+            );
+            await expect(link).not.toHaveAttribute("type", "application/pdf");
           } else if (pdf) await expect(link).toHaveAttribute("href", pdf);
           else await expect(link).toHaveCount(0);
           if (path === "/research/") {

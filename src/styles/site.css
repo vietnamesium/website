@@ -120,6 +120,7 @@ main > h1 {
   }
 }
 .prose a:not(:has(img)),
+.research-link,
 a[type="application/pdf"],
 .back-link {
   color: var(--color-link);
@@ -127,6 +128,7 @@ a[type="application/pdf"],
   text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
 }
 .prose a:hover,
+.research-link:hover,
 a[type="application/pdf"]:hover,
 .back-link:hover {
   text-decoration-color: currentColor;

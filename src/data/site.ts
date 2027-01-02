@@ -7,8 +7,8 @@ export const sections = [
   { label: "RESEARCH", href: "/research/" },
   { label: "PROJECTS", href: "/projects/" },
   { label: "COURSEWORK", href: "/coursework/" },
-  { label: "ART", href: "/art/" },
   { label: "BLOG", href: "/blog/" },
+  { label: "ART", href: "/art/" },
   { label: "CV", href: "/cv/" },
 ];
 export const linkedIn = "https://www.linkedin.com/in/minhthanhxnguyen";

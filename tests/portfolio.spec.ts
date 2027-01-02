@@ -22,8 +22,8 @@ test("The homepage is readable without images or executable scripts", async ({ p
     "RESEARCH",
     "PROJECTS",
     "COURSEWORK",
-    "ART",
     "BLOG",
+    "ART",
     "CV",
   ]);
   await expect(page.locator('script[type="application/ld+json"]')).not.toContainText("github.com");

@@ -1,7 +1,7 @@
 ---
 title: "Hexapod"
 description: "An 18-DOF robot, from personal prototype to a funded club project."
-order: 1
+order: 3
 subtitle: "Princeton University Robotics Club project"
 introduction: "What began as a self-directed summer project evolved into a funded Robotics Club initiative. My initial objective was to design and build an 18-DOF hexapod operated by a Raspberry Pi and an RF controller."
 cover: "../../../assets/img/hexapod-v1.jpg"

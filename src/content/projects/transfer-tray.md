@@ -1,7 +1,7 @@
 ---
 title: "Steel transfer tray"
 description: "A lighter, simpler service tool for 507-lb power cells."
-order: 4
+order: 2
 subtitle: "Mechanical engineering intern at Yaskawa America, Drives & Motion Division · Summer 2026"
 introduction: "One of my projects during my internship at Yaskawa was to design a custom transfer tray that would enable field technicians to safely replace 507-lb power cells in medium-voltage drive units for a major customer."
 cover: "../../../assets/img/transfer-tray.jpg"

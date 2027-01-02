@@ -1,7 +1,7 @@
 ---
 title: "Lightweight wing"
 description: "A 1.76-lb wing that supported a 355-lb test load."
-order: 2
+order: 4
 subtitle: "Final project for the Engineering Design course (MAE 321) · May 2025"
 introduction: "As the culmination of the Engineering Design course (MAE 321), my team designed and manufactured a lightweight wing capable of withstanding a 95.5-lb downward tip load while minimizing mass and deflection under geometric and material constraints."
 cover: "../../../assets/img/wing.jpg"

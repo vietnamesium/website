@@ -182,7 +182,12 @@ footer a:hover {
   min-height: min(100%, 57vw, 34rem);
   object-fit: cover;
   object-position: center 30%;
-  /* Keep the full image width so the frame doesn't rescale the portrait. */
+}
+/* Inset frames preserve the image dimensions and sharpness. */
+.portrait,
+.gallery img,
+.image-preview img,
+.image-viewer [role="img"] {
   outline: 2px solid var(--color-link);
   outline-offset: -2px;
 }
@@ -197,8 +202,31 @@ footer a:hover {
   font-size: 0.94rem;
   color: var(--color-muted);
 }
-.gallery img {
-  aspect-ratio: 3/2;
+/* Center the image in its slot so the frame hugs the visible edges. */
+.gallery .thumbnail,
+.other-projects .image-preview,
+.art-grid .image-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gallery .thumbnail {
+  aspect-ratio: 3 / 2;
+}
+.other-projects .image-preview {
+  height: 13rem;
+}
+.gallery img,
+.other-projects img,
+.art-grid img {
+  width: auto;
+  max-height: 100%;
+}
+@media (max-width: 639px) {
+  .art-grid img {
+    max-width: 78vw;
+    max-height: min(55svh, 22rem);
+  }
 }
 .gallery p {
   font-size: 0.97rem;
@@ -229,13 +257,17 @@ footer a:hover {
   gap: 1.5rem;
 }
 @media (min-width: 640px) {
+  .art-grid .image-preview {
+    aspect-ratio: 1;
+    max-height: 60svh;
+  }
   .project-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
   }
   .project-gallery figure:not(.wide, :only-child) img {
+    width: auto;
     max-height: 21rem;
-    object-fit: contain;
   }
   .project-gallery figure.wide,
   .project-gallery figure:only-child {

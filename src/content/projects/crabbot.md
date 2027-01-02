@@ -1,7 +1,7 @@
 ---
 title: "CrabBot"
 description: "Our single-motor robot walked about 11.25 m in 60 seconds."
-order: 3
+order: 1
 subtitle: "Competitive robot for the Mechanical Design course (MAE 322)"
 introduction: "Inspired by extraterrestrial exploration, my team was tasked with designing a legged robot to maximize distance traveled within 60 seconds using a single motor, while targeting a 12-inch cubic envelope, a mass under 2 kg, and a budget under $450."
 cover: "../../../assets/img/crabbot-v8.jpg"

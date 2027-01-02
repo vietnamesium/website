@@ -21,6 +21,7 @@ if (!study) throw new Error(`Missing research entry in cv.json for ${id}`);
     <p>
       {study.role} · {study.lab} · {study.period}
     </p>
+    <slot name="subtitle" />
     <p>Advised by {study.advisors}</p>
   </div>
   <div class="prose mt-4">

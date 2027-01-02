@@ -187,7 +187,7 @@ footer a:hover {
 .portrait,
 .gallery img,
 .image-preview img,
-.image-viewer [role="img"] {
+:is(.project, .other-projects) .image-viewer [role="img"] {
   outline: 2px solid var(--color-link);
   outline-offset: -2px;
 }

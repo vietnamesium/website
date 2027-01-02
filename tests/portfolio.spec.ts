@@ -47,15 +47,20 @@ test("Arrow keys cycle through paintings and closing returns to the starting thu
 }) => {
   await page.goto("/art/");
   const first = page.locator(".image-preview").first();
+  await expect(first.locator("img")).toHaveCSS("outline-width", "2px");
   await first.press("Enter");
   const viewer = page.getByRole("dialog");
+  const painting = viewer.getByRole("img");
   await expect(viewer).toHaveAccessibleName("Princeton University Chapel");
+  await expect(painting).toHaveCSS("outline-style", "none");
   await page.keyboard.press("ArrowLeft");
   await expect(viewer).toHaveAccessibleName("Self-Portrait");
+  await expect(painting).toHaveCSS("outline-style", "none");
   await page.keyboard.press("ArrowRight");
   await expect(viewer).toHaveAccessibleName("Princeton University Chapel");
   await page.keyboard.press("ArrowRight");
   await expect(viewer).toHaveAccessibleName("Toledo 1: Puente de San Martín");
+  await expect(painting).toHaveCSS("outline-style", "none");
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
   await expect(first).toBeFocused();
@@ -68,6 +73,7 @@ test("Project arrow keys include the cover and return focus to the original imag
   const firstFigure = page.locator(".image-preview").nth(1);
   await firstFigure.press("Enter");
   const viewer = page.getByRole("dialog", { name: "CrabBot" });
+  await expect(viewer.getByRole("img")).toHaveCSS("outline-width", "2px");
   await expect(viewer).toHaveAccessibleDescription("Our first CAD model (v1).");
   await page.keyboard.press("ArrowLeft");
   await expect(viewer.getByRole("img")).toHaveAccessibleName(

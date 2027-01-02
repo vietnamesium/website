@@ -97,6 +97,20 @@ main > h1 {
   font-weight: inherit;
 }
 @media screen {
+  body {
+    /* Soften the damask across the reading column. */
+    --veil: color-mix(in srgb, var(--color-page) 65%, transparent);
+    background-image:
+      linear-gradient(
+        to right,
+        transparent calc(50% - 40rem),
+        var(--veil) calc(50% - 27rem),
+        var(--veil) calc(50% + 27rem),
+        transparent calc(50% + 40rem)
+      ),
+      url("../../assets/img/damask.svg");
+    background-position: center top;
+  }
   /* Let fragment links scroll even when the post is still an outline. */
   .post-body:has(> h2:target) {
     min-height: 100svh;
@@ -156,11 +170,17 @@ footer a:hover {
   display: grid;
   grid-template-columns: calc(100% / 3) minmax(0, 1fr);
   column-gap: clamp(1rem, 3.5vw, 2rem);
-  align-items: start;
+  align-items: center;
   text-align: left;
 }
 .portrait {
+  /* Let the bio set the row height, limiting the crop on narrow screens. */
   width: 100%;
+  height: 0;
+  min-height: min(100%, 57vw, 34rem);
+  object-fit: cover;
+  object-position: center 30%;
+  border: 2px solid var(--color-link);
 }
 .identity p {
   margin-top: 0.4rem;

@@ -134,6 +134,7 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
     await expect(post.locator("h1 + p + p")).toContainText(
       "a boiler uses the heat to produce steam, the steam drives the turbine, and the turbine spins a generator.",
     );
+    await expect(post.locator("h1 + p + p strong")).toHaveText("60% of the energy");
     const sections = [
       "Underlying Principles",
       "The Thermoelectric Generator",

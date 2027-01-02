@@ -1,5 +1,6 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import PostByline from "../../components/PostByline.astro";
 import { name } from "../../data/site";
 import Page from "../../layouts/Page.astro";
@@ -17,6 +18,8 @@ interface Props {
 
 const { entry } = Astro.props;
 const { title, date, introduction } = entry.data;
+const markdown = await createMarkdownProcessor();
+const intro = introduction && (await markdown.render(introduction)).code;
 const { Content, headings } = await render(entry);
 const sections = headings.filter(({ depth }) => depth === 2);
 ---
@@ -24,9 +27,9 @@ const sections = headings.filter(({ depth }) => depth === 2);
 <Page title={title} description={`${title} by ${name}.`} published={date} narrow>
   <a href="/blog/" class="back-link"><span aria-hidden="true">←</span> All posts</a>
   <article class="blog-post">
-    <header class="mb-7">
-      <h1 class="mb-4">{title}</h1>
-      {introduction?.split(/\n\s*\n/).map((paragraph) => <p class="mb-4">{paragraph}</p>)}
+    <header class="mb-7 space-y-4">
+      <h1>{title}</h1>
+      {intro && <Fragment set:html={intro} />}
       <PostByline date={date} />
     </header>
     {sections.length > 0 && (

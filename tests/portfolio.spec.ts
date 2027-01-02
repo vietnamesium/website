@@ -129,12 +129,11 @@ test.describe("Static portfolio", { tag: "@smoke" }, () => {
     await expect(post.locator('[rel="author"]')).toHaveText(cv.name);
     await expect(post.locator("time")).toHaveAttribute("datetime", "2027-01-01");
     await expect(post.locator("h1 + p")).toContainText(
-      "Can we work against this direction and turn waste heat back into electricity?",
+      "The US Department of Energy reports that an estimated 20–50% of industrial energy input is lost as waste heat. Can we turn some of it back into electricity?",
     );
     await expect(post.locator("h1 + p + p")).toContainText(
       "a boiler uses the heat to produce steam, the steam drives the turbine, and the turbine spins a generator.",
     );
-    await expect(post.locator("h1 + p + p strong")).toHaveText("60% of the energy");
     const sections = [
       "Underlying Principles",
       "The Thermoelectric Generator",

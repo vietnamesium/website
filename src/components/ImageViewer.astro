@@ -17,13 +17,14 @@ const viewerId = (position: number) => `viewer-${(position + count) % count}`;
 const id = viewerId(index);
 const name = kind === "artwork" ? title : alt;
 const item = kind === "artwork" ? "painting" : "image";
+const usePaper = kind === "image" && src.format === "png";
 ---
 
 <button
   type="button"
   popovertarget={id}
   aria-label={`Enlarge ${name}`}
-  class="image-preview block w-full cursor-zoom-in"
+  class:list={["image-preview block w-full cursor-zoom-in", { "[&>img]:bg-paper": usePaper }]}
 >
   <slot />
 </button>
@@ -50,7 +51,7 @@ const item = kind === "artwork" ? "painting" : "image";
   <a
     href={full.src}
     aria-label={`Open ${name} at full resolution`}
-    class:list={["mx-auto block w-fit cursor-zoom-in", { "bg-page": src.format === "png" }]}
+    class:list={["mx-auto block w-fit cursor-zoom-in", { "bg-paper": usePaper }]}
   >
     <span
       role="img"
@@ -95,7 +96,7 @@ const item = kind === "artwork" ? "painting" : "image";
     margin: auto;
     padding: 0;
     background: transparent;
-    color: white;
+    color: var(--color-heading);
   }
   .image-viewer::backdrop {
     pointer-events: none;
@@ -121,7 +122,7 @@ const item = kind === "artwork" ? "painting" : "image";
   .image-label p {
     margin-top: 0.25rem;
     font-size: 0.95rem;
-    color: #d4dfe6;
+    color: var(--color-body);
   }
   @media (min-width: 640px), (orientation: landscape) {
     .image-viewer {
@@ -138,9 +139,6 @@ const item = kind === "artwork" ? "painting" : "image";
     place-items: center;
     width: 44px;
     height: 44px;
-  }
-  .image-viewer :focus-visible {
-    outline-color: white;
   }
   :global(html:has(.image-viewer:popover-open)) {
     overflow: hidden;
@@ -170,8 +168,8 @@ const item = kind === "artwork" ? "painting" : "image";
     align-items: center;
     justify-content: space-between;
     padding: 0.25rem 0.5rem;
-    background: rgb(8 14 20 / 94%);
-    color: white;
+    background: rgb(22 23 19 / 95%);
+    color: var(--color-heading);
   }
   .image-viewer:popover-open + .image-controls {
     display: flex;
@@ -182,10 +180,9 @@ const item = kind === "artwork" ? "painting" : "image";
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    outline-color: white;
   }
   .image-controls button:hover {
-    background: rgb(255 255 255 / 14%);
+    background: color-mix(in srgb, currentColor 14%, transparent);
   }
   @media (max-width: 639px) and (orientation: portrait) {
     .image-controls {

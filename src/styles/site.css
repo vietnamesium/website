@@ -5,22 +5,32 @@
 
 @theme {
   --font-sans: "Quicksand Variable", system-ui, sans-serif;
-  --color-page: #fafeff;
-  --color-rule: #97b7cc;
-  --color-muted: #455968;
-  --color-link: #184f73;
+  --color-page: #33342d;
+  --color-heading: #faf7ed;
+  --color-body: #e8e7de;
+  --color-muted: #c1c4b6;
+  --color-rule: #66685c;
+  --color-link: #e8c88e;
+  --color-paper: #f5f4ee;
 }
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+  ::selection {
+    background-color: var(--color-link);
+    color: var(--color-page);
+  }
   body {
     background-color: var(--color-page);
-    color: #202830;
+    color: var(--color-body);
     font: 400 1.025rem/1.58 var(--font-sans);
     letter-spacing: -0.008em;
   }
   h1,
   h2 {
-    color: #101a24;
+    color: var(--color-heading);
     line-height: 1.16;
     text-wrap: balance;
   }
@@ -100,7 +110,7 @@ a[type="application/pdf"],
 .back-link {
   color: var(--color-link);
   text-decoration: underline;
-  text-decoration-color: #5a788a;
+  text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
 }
 .prose a:hover,
 a[type="application/pdf"]:hover,
@@ -138,7 +148,7 @@ footer a:hover {
   border-bottom: 2px solid transparent;
 }
 .top-links a:is([aria-current], :hover) {
-  color: #131d29;
+  color: var(--color-link);
   border-color: currentColor;
 }
 
@@ -267,6 +277,15 @@ math[display="block"] {
   }
 }
 @media print {
+  :root {
+    color-scheme: light;
+    --color-page: white;
+    --color-body: black;
+    --color-heading: black;
+    --color-muted: #494b42;
+    --color-rule: #b8b9b1;
+    --color-link: #33342d;
+  }
   body > header,
   footer,
   .skip,
@@ -291,8 +310,6 @@ math[display="block"] {
   }
   body {
     font-size: 10pt;
-    background-color: white;
-    color: black;
   }
   .resume {
     font-size: 9.25pt;

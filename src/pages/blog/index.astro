@@ -7,7 +7,12 @@ const posts = await blogPosts();
 ---
 
 <Page title="Blog" description={`Blog posts by ${name}.`} narrow>
-  <h1>Blog</h1>
+  <header class="mb-8">
+    <h1>Blog</h1>
+    <p class="mt-2 text-balance text-muted">
+      Topics and ideas from my coursework that I think are worth sharing!
+    </p>
+  </header>
   <div class="space-y-10">
     {posts.map(({ title, date, href }) => (
       <article class="blog-post">
